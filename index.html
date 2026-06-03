@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Masterclass — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060810;--surface:#0d1117;--surface2:#131820;--surface3:#1a2030;
+  --border:#1e2535;--border2:#252d3d;
+  --green:#00ff88;--green2:#00cc6a;--blue:#4d9fff;--purple:#b06fff;
+  --orange:#ff8c42;--red:#ff4f6b;--yellow:#ffd166;--cyan:#00d4ff;
+  --text:#e2e8f0;--muted:#64748b;--muted2:#8899aa;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-body:'DM Sans',sans-serif;
+  --font-display:'Playfair Display',serif;
+  --radius:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;line-height:1.7}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:240px;
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:200;overflow-y:auto;
+}
+.brand{padding:24px 20px 18px;border-bottom:1px solid var(--border)}
+.brand-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--green);margin-bottom:4px}
+.brand-title{font-size:15px;font-weight:700;line-height:1.3}
+.brand-title span{color:var(--green)}
+
+.prog-wrap{padding:14px 20px;border-bottom:1px solid var(--border)}
+.prog-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-bar{height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:2px;transition:width .5s ease;width:0%}
+
+.nav-modules{padding:12px 0;flex:1}
+.nav-mod{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 20px;cursor:pointer;border-left:3px solid transparent;
+  transition:all .2s;font-size:12px;font-weight:600;color:var(--muted);
+}
+.nav-mod:hover{background:rgba(255,255,255,.03);color:var(--text)}
+.nav-mod.active{border-left-color:var(--green);color:var(--green);background:rgba(0,255,136,.05)}
+.nav-mod.done{border-left-color:var(--blue);color:var(--blue)}
+.nav-num{
+  font-family:var(--font-mono);font-size:9px;
+  width:18px;height:18px;border:1px solid currentColor;
+  border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nav-sub-list{overflow:hidden;max-height:0;transition:max-height .3s ease}
+.nav-sub-list.open{max-height:200px}
+.nav-sub{
+  padding:4px 20px 4px 52px;font-size:10px;color:var(--muted);
+  cursor:pointer;transition:color .2s;font-family:var(--font-mono);
+}
+.nav-sub:hover,.nav-sub.active{color:var(--green)}
+
+/* ═══════════════════════════════════ MAIN ═══════════════════════════════════ */
+.main{margin-left:240px;min-height:100vh}
+
+/* ─── MODULE PANEL ─── */
+.module-panel{display:none;animation:fadeIn .4s ease}
+.module-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MODULE HERO ─── */
+.mod-hero{
+  padding:60px 56px 48px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.mod-hero::before{
+  content:'';position:absolute;right:-80px;top:-80px;
+  width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,136,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.mod-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--green);margin-bottom:14px}
+.mod-title{font-family:var(--font-display);font-size:clamp(28px,3.5vw,44px);font-weight:900;line-height:1.1;margin-bottom:16px}
+.mod-title .accent{color:var(--green)}
+.mod-desc{max-width:580px;color:var(--muted2);font-size:14px;line-height:1.9;margin-bottom:28px}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  padding:3px 10px;border-radius:3px;border:1px solid;text-transform:uppercase;
+}
+.tag-g{border-color:rgba(0,255,136,.4);color:var(--green);background:rgba(0,255,136,.06)}
+.tag-b{border-color:rgba(77,159,255,.4);color:var(--blue);background:rgba(77,159,255,.06)}
+.tag-p{border-color:rgba(176,111,255,.4);color:var(--purple);background:rgba(176,111,255,.06)}
+.tag-o{border-color:rgba(255,140,66,.4);color:var(--orange);background:rgba(255,140,66,.06)}
+.tag-r{border-color:rgba(255,79,107,.4);color:var(--red);background:rgba(255,79,107,.06)}
+.tag-y{border-color:rgba(255,209,102,.4);color:var(--yellow);background:rgba(255,209,102,.06)}
+
+/* ─── SECTIONS ─── */
+.mod-content{padding:40px 56px 60px}
+.sec-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+  transition:border-color .3s;
+}
+.sec-card:hover{border-color:var(--border2)}
+.sec-head{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;
+}
+.sec-label{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;
+  padding:2px 8px;border-radius:3px;border:1px solid;flex-shrink:0;
+}
+.sl-g{color:var(--green);background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.3)}
+.sl-b{color:var(--blue);background:rgba(77,159,255,.08);border-color:rgba(77,159,255,.3)}
+.sl-p{color:var(--purple);background:rgba(176,111,255,.08);border-color:rgba(176,111,255,.3)}
+.sl-o{color:var(--orange);background:rgba(255,140,66,.08);border-color:rgba(255,140,66,.3)}
+.sl-y{color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)}
+.sl-r{color:var(--red);background:rgba(255,79,107,.08);border-color:rgba(255,79,107,.3)}
+
+.sec-title{font-size:14px;font-weight:700;flex:1}
+.sec-chevron{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:transform .3s,color .3s}
+.sec-chevron.open{transform:rotate(45deg);color:var(--green)}
+.sec-body{padding:28px 24px 32px;display:none}
+.sec-body.open{display:block}
+
+/* ─── PROSE ─── */
+.prose h3{font-size:18px;font-weight:700;margin:28px 0 10px;color:var(--text)}
+.prose h3:first-child{margin-top:0}
+.prose h4{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--green);margin:22px 0 8px;text-transform:uppercase}
+.prose p{color:#94a3b8;font-size:13.5px;line-height:1.95;margin-bottom:14px}
+.prose strong{color:var(--text);font-weight:600}
+.prose em{color:var(--yellow);font-style:italic}
+.prose ul,.prose ol{margin:10px 0 16px 22px;color:#94a3b8;font-size:13.5px;line-height:1.9}
+.prose li{margin-bottom:5px}
+code{font-family:var(--font-mono);font-size:11px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:3px;color:var(--yellow)}
+
+/* ─── DIAGRAM ─── */
+.diagram{
+  background:#040608;border:1px solid var(--border);border-left:3px solid var(--purple);
+  border-radius:8px;padding:22px;margin:16px 0;
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.65;
+  color:#8899aa;overflow-x:auto;white-space:pre;
+}
+.d-g{color:var(--green)}.d-b{color:var(--blue)}.d-p{color:var(--purple)}
+.d-o{color:var(--orange)}.d-y{color:var(--yellow)}.d-r{color:var(--red)}.d-c{color:var(--cyan)}
+.d-w{color:#dde}
+
+/* ─── SVG ANIMATIONS ─── */
+.anim-wrap{
+  background:#040608;border:1px solid var(--border);border-radius:8px;
+  padding:24px;margin:16px 0;display:flex;flex-direction:column;align-items:center;
+  gap:12px;overflow-x:auto;
+}
+.anim-wrap svg{max-width:100%;height:auto}
+.anim-caption{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:1px;text-align:center}
+
+/* ─── MATH BOX ─── */
+.math-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-left:3px solid var(--yellow);border-radius:8px;
+  padding:18px 22px;margin:16px 0;
+}
+.math-eq{font-family:var(--font-mono);font-size:14px;color:var(--yellow);margin-bottom:6px;font-weight:500}
+.math-note{font-size:12px;color:var(--muted2);line-height:1.7}
+
+/* ─── CALLOUT ─── */
+.callout{border-radius:7px;padding:14px 18px;margin:16px 0;border:1px solid;font-size:13px;line-height:1.8}
+.cl-info{background:rgba(77,159,255,.06);border-color:rgba(77,159,255,.25);color:#7cb9ff}
+.cl-warn{background:rgba(255,209,102,.06);border-color:rgba(255,209,102,.25);color:var(--yellow)}
+.cl-danger{background:rgba(255,79,107,.06);border-color:rgba(255,79,107,.25);color:var(--red)}
+.cl-ok{background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.25);color:var(--green)}
+.cl-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;display:block;margin-bottom:6px;text-transform:uppercase;opacity:.7}
+
+/* ─── TABLE ─── */
+.dtable{width:100%;border-collapse:collapse;margin:16px 0;font-size:12.5px}
+.dtable th{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--green);padding:9px 14px;text-align:left;border-bottom:1px solid var(--border);background:rgba(0,255,136,.04)}
+.dtable td{padding:9px 14px;border-bottom:1px solid var(--border);color:#94a3b8;vertical-align:top;line-height:1.65}
+.dtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td{background:rgba(255,255,255,.018)}
+
+/* ─── CONCEPT CARDS ─── */
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:16px 0}
+.c-card{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:14px;transition:border-color .2s,transform .2s}
+.c-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.c-icon{font-size:20px;margin-bottom:7px}
+.c-title{font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--text);margin-bottom:5px}
+.c-desc{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* ─── CODE BLOCK ─── */
+.codeblock{background:#020406;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:16px 0}
+.cb-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#05080f;border-bottom:1px solid var(--border)}
+.cb-lang{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--green);text-transform:uppercase}
+.cb-copy{font-family:var(--font-mono);font-size:9px;color:var(--muted);background:none;border:1px solid var(--border);padding:3px 10px;border-radius:3px;cursor:pointer;transition:all .2s}
+.cb-copy:hover{color:var(--green);border-color:rgba(0,255,136,.4)}
+pre{padding:18px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;line-height:1.75;color:#c9d1d9}
+.kw{color:#ff79c6}.fn{color:#8be9fd}.str{color:#f1fa8c}.cm{color:#525a6e;font-style:italic}
+.num{color:#bd93f9}.cls{color:#50fa7b}.op{color:#ff5555}
+
+/* ─── QUIZ ─── */
+.quiz-wrap{margin-top:8px}
+.quiz-title{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--green);margin-bottom:16px;text-transform:uppercase}
+.quiz-q{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:12px;transition:border-color .3s}
+.q-text{font-size:13.5px;color:var(--text);font-weight:500;margin-bottom:12px;line-height:1.6}
+.q-num{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-bottom:5px;letter-spacing:1px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 14px;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);
+  border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--muted2);
+  transition:all .2s;
+}
+.opt:hover{background:rgba(77,159,255,.06);border-color:rgba(77,159,255,.3);color:var(--text)}
+.opt.correct{background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.4);color:var(--green)}
+.opt.wrong{background:rgba(255,79,107,.08);border-color:rgba(255,79,107,.4);color:var(--red)}
+.opt.reveal{background:rgba(0,255,136,.05);border-color:rgba(0,255,136,.25);color:var(--green)}
+.opt-letter{
+  font-family:var(--font-mono);font-size:10px;
+  width:18px;height:18px;border:1px solid var(--muted);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.opt.correct .opt-letter{border-color:var(--green);color:var(--green)}
+.opt.wrong .opt-letter{border-color:var(--red);color:var(--red)}
+.opt.reveal .opt-letter{border-color:var(--green);color:var(--green)}
+.q-explain{
+  display:none;margin-top:10px;padding:10px 14px;
+  background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.2);
+  border-radius:5px;font-size:12px;color:var(--green);line-height:1.7;
+}
+.q-explain.show{display:block}
+.quiz-score-wrap{
+  display:none;text-align:center;padding:28px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;margin-top:16px;
+}
+.quiz-score-wrap.show{display:block}
+.score-num{font-family:var(--font-display);font-size:52px;font-weight:900;color:var(--green)}
+.score-label{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.score-msg{font-size:14px;color:var(--muted2);margin-top:12px;line-height:1.7}
+.quiz-submit{
+  display:block;width:100%;margin-top:16px;padding:12px;
+  background:var(--green);color:#000;font-family:var(--font-mono);
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border:none;border-radius:6px;cursor:pointer;transition:background .2s,transform .15s;
+}
+.quiz-submit:hover{background:var(--green2);transform:translateY(-1px)}
+.quiz-reset{
+  margin-top:10px;padding:9px 20px;background:transparent;
+  border:1px solid var(--border);color:var(--muted);
+  font-family:var(--font-mono);font-size:10px;border-radius:5px;cursor:pointer;
+  transition:all .2s;
+}
+.quiz-reset:hover{border-color:var(--border2);color:var(--text)}
+
+/* ─── NEXT MOD BTN ─── */
+.next-mod-bar{
+  margin-top:32px;padding:28px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;text-align:center;
+}
+.next-mod-bar .nm-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.next-mod-bar h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.next-mod-bar p{font-size:13px;color:var(--muted2);margin-bottom:20px;line-height:1.8}
+.btn-next{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:#000;font-family:var(--font-mono);
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:13px 30px;border:none;border-radius:6px;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.btn-next:hover{background:var(--green2);transform:translateY(-1px)}
+
+/* ─── GRID 2 ─── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+/* ─── NETWORK TYPE COMPARE ─── */
+.net-compare{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+.net-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:16px;
+  border-top:3px solid var(--border);
+}
+.net-card.ann{border-top-color:var(--green)}
+.net-card.cnn{border-top-color:var(--blue)}
+.net-card.rnn{border-top-color:var(--orange)}
+.net-card.lstm{border-top-color:var(--purple)}
+.net-card.gru{border-top-color:var(--cyan)}
+.net-card-title{font-family:var(--font-mono);font-size:13px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.net-card-full{font-size:10px;color:var(--muted);margin-bottom:10px;font-family:var(--font-mono)}
+.net-card-desc{font-size:12px;color:#94a3b8;line-height:1.7;margin-bottom:8px}
+.net-card-use{font-size:11px;font-family:var(--font-mono);padding:3px 8px;border-radius:3px;border:1px solid rgba(255,255,255,.1);color:var(--muted2);display:inline-block}
+
+/* ─── HIGHLIGHT spans ─── */
+.hl-g{color:var(--green);font-weight:600}
+.hl-b{color:var(--blue);font-weight:600}
+.hl-p{color:var(--purple);font-weight:600}
+.hl-o{color:var(--orange);font-weight:600}
+.hl-y{color:var(--yellow);font-weight:600}
+.hl-r{color:var(--red);font-weight:600}
+.hl-c{color:var(--cyan);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-tag">// deep learning</div>
+    <div class="brand-title">Neural<br><span>Masterclass</span></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span>PROGRESS</span><span id="progPct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <nav class="nav-modules">
+    <div class="nav-mod active" onclick="gotoModule(1)" id="nav1">
+      <span class="nav-num">01</span> Foundational Networks
+    </div>
+    <div class="nav-sub-list open" id="nsub1">
+      <div class="nav-sub active" onclick="scrollSec('m1-s1')">Intuition &amp; Analogy</div>
+      <div class="nav-sub" onclick="scrollSec('m1-s2')">Visual Mechanics</div>
+      <div class="nav-sub" onclick="scrollSec('m1-s3')">Math Logic</div>
+      <div class="nav-sub" onclick="scrollSec('m1-s4')">Troubleshooting</div>
+      <div class="nav-sub" onclick="scrollSec('m1-s5')">Code Blueprint</div>
+      <div class="nav-sub" onclick="scrollSec('m1-quiz')">Quiz (15 Qs)</div>
+    </div>
+    <div class="nav-mod" onclick="gotoModule(2)" id="nav2">
+      <span class="nav-num">02</span> The Training Loop
+    </div>
+    <div class="nav-sub-list" id="nsub2">
+      <div class="nav-sub" onclick="scrollSec('m2-s1')">Intuition</div>
+      <div class="nav-sub" onclick="scrollSec('m2-s2')">Visual Mechanics</div>
+      <div class="nav-sub" onclick="scrollSec('m2-s3')">Math Logic</div>
+      <div class="nav-sub" onclick="scrollSec('m2-s4')">Troubleshooting</div>
+      <div class="nav-sub" onclick="scrollSec('m2-s5')">Code Blueprint</div>
+      <div class="nav-sub" onclick="scrollSec('m2-quiz')">Quiz (15 Qs)</div>
+    </div>
+    <div class="nav-mod" onclick="gotoModule(3)" id="nav3">
+      <span class="nav-num">03</span> Computer Vision (CNN)
+    </div>
+    <div class="nav-sub-list" id="nsub3">
+      <div class="nav-sub" onclick="scrollSec('m3-s1')">Intuition</div>
+      <div class="nav-sub" onclick="scrollSec('m3-s2')">Visual Mechanics</div>
+      <div class="nav-sub" onclick="scrollSec('m3-s3')">Math Logic</div>
+      <div class="nav-sub" onclick="scrollSec('m3-s4')">Troubleshooting</div>
+      <div class="nav-sub" onclick="scrollSec('m3-s5')">Code Blueprint</div>
+      <div class="nav-sub" onclick="scrollSec('m3-quiz')">Quiz (15 Qs)</div>
+    </div>
+    <div class="nav-mod" onclick="gotoModule(4)" id="nav4">
+      <span class="nav-num">04</span> Sequential Data (RNN/LSTM/GRU)
+    </div>
+    <div class="nav-sub-list" id="nsub4">
+      <div class="nav-sub" onclick="scrollSec('m4-s1')">Intuition</div>
+      <div class="nav-sub" onclick="scrollSec('m4-s2')">Visual Mechanics</div>
+      <div class="nav-sub" onclick="scrollSec('m4-s3')">Math Logic</div>
+      <div class="nav-sub" onclick="scrollSec('m4-s4')">Troubleshooting</div>
+      <div class="nav-sub" onclick="scrollSec('m4-s5')">Code Blueprint</div>
+      <div class="nav-sub" onclick="scrollSec('m4-quiz')">Quiz (15 Qs)</div>
+    </div>
+    <div class="nav-mod" onclick="gotoModule(5)" id="nav5">
+      <span class="nav-num">05</span> Seq-to-Seq &amp; Attention
+    </div>
+    <div class="nav-sub-list" id="nsub5">
+      <div class="nav-sub" onclick="scrollSec('m5-s1')">Intuition</div>
+      <div class="nav-sub" onclick="scrollSec('m5-s2')">Visual Mechanics</div>
+      <div class="nav-sub" onclick="scrollSec('m5-s3')">Math Logic</div>
+      <div class="nav-sub" onclick="scrollSec('m5-s4')">Troubleshooting</div>
+      <div class="nav-sub" onclick="scrollSec('m5-s5')">Code Blueprint</div>
+      <div class="nav-sub" onclick="scrollSec('m5-quiz')">Quiz (15 Qs)</div>
+    </div>
+    <div class="nav-mod" onclick="gotoModule(6)" id="nav6" style="margin-top:8px;border-top:1px solid var(--border);padding-top:12px">
+      <span class="nav-num" style="color:var(--yellow);border-color:var(--yellow)">★</span> Capstone Project
+    </div>
+  </nav>
+</aside>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<main class="main">
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 1 — FOUNDATIONAL NEURAL NETWORKS (ANN)
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel active" id="mod1">
+  <div class="mod-hero">
+    <div class="mod-eyebrow">// MODULE 01 · FOUNDATIONS</div>
+    <div class="mod-title">Foundational Neural Networks<br><span class="accent">(ANN — Artificial Neural Network)</span></div>
+    <div class="mod-desc">Master the atom of AI. Learn how a neuron fires, what weights and biases actually do to numbers, how multiple neurons form a network, and why activation functions are the secret ingredient that makes it all work.</div>
+    <div class="tag-row">
+      <span class="tag tag-g">Neurons</span><span class="tag tag-g">Weights</span>
+      <span class="tag tag-b">Biases</span><span class="tag tag-b">Activation Functions</span>
+      <span class="tag tag-p">Forward Pass</span><span class="tag tag-o">ANN Architecture</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <!-- S1 -->
+    <div class="sec-card" id="m1-s1">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-g">§ 01</span>
+        <span class="sec-title">The Intuition &amp; Analogy — Why Does a Neuron Exist?</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The Failure This Solves: Rule-Based Programming</h3>
+        <p>Imagine you're building a spam detector in 2005. You write rules:</p>
+        <ul>
+          <li>If email contains "FREE MONEY" → spam ✓</li>
+          <li>If email contains "click here" → spam ✓</li>
+          <li>If email contains "Nigerian prince" → spam ✓</li>
+        </ul>
+        <p>Within weeks, spammers write "FR££ M0NEY" and bypass every rule. You can't write rules faster than humans can trick them. <strong>There are infinite variations of spam and zero variations of your rulebook.</strong></p>
+        <div class="callout cl-info"><span class="cl-label">💡 the insight</span>What if the system <em>learned the rules itself</em> by studying thousands of real examples — without a human ever writing a single if-statement?</div>
+
+        <h3>The Analogy: A Doctor Weighing Symptoms</h3>
+        <p>Think about how a doctor diagnoses appendicitis. She doesn't treat every symptom equally. Over years of experience, she's learned which symptoms <em>matter most</em>:</p>
+        <div class="c-grid">
+          <div class="c-card"><div class="c-icon">🌡️</div><div class="c-title">HIGH FEVER (x₁ = 0.9)</div><div class="c-desc">Very important signal. She gives this a <strong class="hl-g">HIGH WEIGHT (w₁ = 2.0)</strong></div></div>
+          <div class="c-card"><div class="c-icon">🤢</div><div class="c-title">RIGHT-SIDE PAIN (x₂ = 1.0)</div><div class="c-desc">Critical! Almost always appendicitis. <strong class="hl-g">VERY HIGH WEIGHT (w₂ = 3.5)</strong></div></div>
+          <div class="c-card"><div class="c-icon">😴</div><div class="c-title">FATIGUE (x₃ = 0.6)</div><div class="c-desc">Common in many conditions. Only a <strong class="hl-o">LOW WEIGHT (w₃ = 0.3)</strong></div></div>
+          <div class="c-card"><div class="c-icon">✋</div><div class="c-title">LEFT-HANDED? (x₄ = 1.0)</div><div class="c-desc">Completely irrelevant. <strong class="hl-r">NEAR-ZERO WEIGHT (w₄ ≈ 0)</strong></div></div>
+        </div>
+        <p>She mentally calculates: <em>"2.0×0.9 + 3.5×1.0 + 0.3×0.6 + 0×1.0 = 1.8+3.5+0.18+0 = 5.48. Plus my baseline instinct: +1.0. Total = 6.48. That's very high. I'm 98% sure: surgery needed."</em></p>
+        <p><strong>That entire thought process IS exactly what one artificial neuron does.</strong> Inputs → multiply by weights → add bias → run through a decision function → output.</p>
+
+        <h3>Why Stack Multiple Neurons? (The Layers Intuition)</h3>
+        <p>One neuron can only learn one pattern. To recognize a face in a photo, you need to first recognize edges, then corners, then eye-shapes, then face-structure. Each is a separate pattern. <strong>Layers of neurons learn increasingly abstract patterns.</strong></p>
+        <div class="callout cl-ok"><span class="cl-label">✅ mental model</span><strong>Layer 1:</strong> "I see a horizontal edge at pixel (40,20)." → <strong>Layer 2:</strong> "Those edges form a circle — it's an eye shape." → <strong>Layer 3:</strong> "Two eye shapes + a nose region = a face." Each layer builds on the last.</div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="sec-card" id="m1-s2">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-b">§ 02</span>
+        <span class="sec-title">Visual Mechanics — Tracing Real Numbers Through an ANN</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>A Single Neuron: Exact Number Trace</h3>
+        <div class="diagram">
+<span class="d-g">INPUT SIGNALS            WEIGHTS         PRODUCTS</span>
+<span class="d-g">──────────────────────────────────────────────────────────────</span>
+  x₁ = <span class="d-y">0.80</span>   ─────── × w₁ = <span class="d-b">0.50</span>  ──→  <span class="d-g">0.40</span>  ─┐
+  x₂ = <span class="d-y">0.30</span>   ─────── × w₂ = <span class="d-b">2.00</span>  ──→  <span class="d-g">0.60</span>  ─┤
+  x₃ = <span class="d-y">0.50</span>   ─────── × w₃ = <span class="d-b">-0.30</span> ──→  <span class="d-r">-0.15</span> ─┤
+                                                      ↓
+                              sum: 0.40+0.60-0.15 = <span class="d-y">0.85</span>
+                              bias: + <span class="d-p">0.50</span>
+                              z  =                  <span class="d-y">1.35</span>  ← "pre-activation"
+                                                      ↓
+                              <span class="d-g">σ(z) = ReLU(1.35) = 1.35</span>  ← output "a"
+                              (positive value passes through unchanged)
+        </div>
+
+        <h3>ANN Architecture — Full Network Shape Tracking</h3>
+        <p>An ANN is just neurons arranged in columns (layers). Every neuron in one layer connects to EVERY neuron in the next. This is called "fully connected" or "dense."</p>
+
+        <!-- ANIMATED ANN SVG -->
+        <div class="anim-wrap">
+          <svg width="620" height="300" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ng" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00ff88" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#00ff88" stop-opacity="0"/>
+              </radialGradient>
+              <style>
+                .neuron{fill:#0d1117;stroke:#1e2535;stroke-width:1.5;transition:stroke .3s}
+                .n-active{stroke:#00ff88;stroke-width:2;filter:drop-shadow(0 0 6px rgba(0,255,136,.5))}
+                .conn{stroke:#1e2535;stroke-width:1;opacity:0.5}
+                .conn-active{stroke:url(#lg1);stroke-width:1.5;opacity:0.8}
+                .layer-label{font-family:'JetBrains Mono',monospace;font-size:9px;fill:#525a6e;letter-spacing:1px;text-anchor:middle}
+                .n-label{font-family:'JetBrains Mono',monospace;font-size:8px;fill:#64748b;text-anchor:middle}
+                .pulse{animation:pulse 2s ease-in-out infinite}
+                @keyframes pulse{0%,100%{opacity:0.3}50%{opacity:1}}
+              </style>
+              <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00ff88" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#00ff88" stop-opacity="0.6"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4d9fff" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#4d9fff" stop-opacity="0.6"/>
+              </linearGradient>
+              <linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b06fff" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#b06fff" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+            <!-- Connections: Input→Hidden1 -->
+            <g opacity="0.35">
+              <line x1="90" y1="80" x2="230" y2="60" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="80" x2="230" y2="115" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="80" x2="230" y2="170" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="80" x2="230" y2="225" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="140" x2="230" y2="60" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="140" x2="230" y2="115" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="140" x2="230" y2="170" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="140" x2="230" y2="225" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="200" x2="230" y2="60" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="200" x2="230" y2="115" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="200" x2="230" y2="170" class="conn" stroke="#00ff88"/>
+              <line x1="90" y1="200" x2="230" y2="225" class="conn" stroke="#00ff88"/>
+            </g>
+            <!-- Hidden1→Hidden2 -->
+            <g opacity="0.3">
+              <line x1="250" y1="60" x2="390" y2="80" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="60" x2="390" y2="140" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="60" x2="390" y2="200" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="115" x2="390" y2="80" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="115" x2="390" y2="140" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="115" x2="390" y2="200" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="170" x2="390" y2="80" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="170" x2="390" y2="140" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="170" x2="390" y2="200" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="225" x2="390" y2="80" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="225" x2="390" y2="140" stroke="#4d9fff" stroke-width="1"/>
+              <line x1="250" y1="225" x2="390" y2="200" stroke="#4d9fff" stroke-width="1"/>
+            </g>
+            <!-- Hidden2→Output -->
+            <g opacity="0.35">
+              <line x1="410" y1="80" x2="530" y2="110" stroke="#b06fff" stroke-width="1"/>
+              <line x1="410" y1="80" x2="530" y2="190" stroke="#b06fff" stroke-width="1"/>
+              <line x1="410" y1="140" x2="530" y2="110" stroke="#b06fff" stroke-width="1"/>
+              <line x1="410" y1="140" x2="530" y2="190" stroke="#b06fff" stroke-width="1"/>
+              <line x1="410" y1="200" x2="530" y2="110" stroke="#b06fff" stroke-width="1"/>
+              <line x1="410" y1="200" x2="530" y2="190" stroke="#b06fff" stroke-width="1"/>
+            </g>
+            <!-- INPUT NEURONS -->
+            <circle cx="90" cy="80" r="18" fill="#040608" stroke="#00ff88" stroke-width="1.5"/>
+            <circle cx="90" cy="140" r="18" fill="#040608" stroke="#00ff88" stroke-width="1.5"/>
+            <circle cx="90" cy="200" r="18" fill="#040608" stroke="#00ff88" stroke-width="1.5"/>
+            <text x="90" y="84" class="n-label" fill="#00ff88">x₁</text>
+            <text x="90" y="144" class="n-label" fill="#00ff88">x₂</text>
+            <text x="90" y="204" class="n-label" fill="#00ff88">x₃</text>
+            <text x="90" y="260" class="layer-label">INPUT</text>
+            <text x="90" y="272" class="layer-label">[3 neurons]</text>
+            <!-- HIDDEN 1 -->
+            <circle cx="250" cy="60" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <circle cx="250" cy="115" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <circle cx="250" cy="170" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <circle cx="250" cy="225" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <text x="250" y="64" class="n-label" fill="#4d9fff">h₁</text>
+            <text x="250" y="119" class="n-label" fill="#4d9fff">h₂</text>
+            <text x="250" y="174" class="n-label" fill="#4d9fff">h₃</text>
+            <text x="250" y="229" class="n-label" fill="#4d9fff">h₄</text>
+            <text x="250" y="260" class="layer-label">HIDDEN 1</text>
+            <text x="250" y="272" class="layer-label">[4 neurons]</text>
+            <!-- HIDDEN 2 -->
+            <circle cx="390" cy="80" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <circle cx="390" cy="140" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <circle cx="390" cy="200" r="18" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <text x="390" y="84" class="n-label" fill="#4d9fff">h₅</text>
+            <text x="390" y="144" class="n-label" fill="#4d9fff">h₆</text>
+            <text x="390" y="204" class="n-label" fill="#4d9fff">h₇</text>
+            <text x="390" y="260" class="layer-label">HIDDEN 2</text>
+            <text x="390" y="272" class="layer-label">[3 neurons]</text>
+            <!-- OUTPUT -->
+            <circle cx="530" cy="110" r="20" fill="#040608" stroke="#b06fff" stroke-width="2"/>
+            <circle cx="530" cy="190" r="20" fill="#040608" stroke="#b06fff" stroke-width="2"/>
+            <text x="530" y="114" class="n-label" fill="#b06fff" style="font-size:8px">0.73</text>
+            <text x="530" y="194" class="n-label" fill="#b06fff" style="font-size:8px">0.27</text>
+            <text x="530" y="260" class="layer-label">OUTPUT</text>
+            <text x="530" y="272" class="layer-label">[2 classes]</text>
+            <!-- WEIGHT LABEL -->
+            <text x="170" y="48" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#525a6e">W¹[4×3]</text>
+            <text x="312" y="48" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#525a6e">W²[3×4]</text>
+            <text x="452" y="48" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#525a6e">W³[2×3]</text>
+          </svg>
+          <div class="anim-caption">ANN: Every neuron in each layer connects to every neuron in the next layer (fully connected / dense)</div>
+        </div>
+
+        <h3>Shape Tracking — The Most Important Skill</h3>
+        <div class="diagram">
+<span class="d-g">TENSOR SHAPE AT EACH STEP (batch_size=32)</span>
+<span class="d-g">─────────────────────────────────────────────────────────────────</span>
+
+  Input X          shape: [<span class="d-y">32</span>, <span class="d-b">784</span>]   ← 32 images, each 784 pixels (28×28 flat)
+         ↓
+  Linear(784→256)
+  W shape: [256,784]  b shape: [256]
+  z = X·Wᵀ + b     shape: [<span class="d-y">32</span>, <span class="d-g">256</span>]
+  ReLU(z)           shape: [<span class="d-y">32</span>, <span class="d-g">256</span>]   ← same shape, negatives→0
+         ↓
+  Linear(256→128)
+  z = a¹·Wᵀ + b   shape: [<span class="d-y">32</span>, <span class="d-g">128</span>]
+  ReLU(z)           shape: [<span class="d-y">32</span>, <span class="d-g">128</span>]
+         ↓
+  Linear(128→10)
+  z = a²·Wᵀ + b   shape: [<span class="d-y">32</span>, <span class="d-g">10</span>]    ← 10 class scores
+  Softmax(z)        shape: [<span class="d-y">32</span>, <span class="d-g">10</span>]    ← 10 probabilities, sum=1.0
+
+<span class="d-g">Total parameters: (784×256+256) + (256×128+128) + (128×10+10)</span>
+<span class="d-g">                = 200,960 + 32,896 + 1,290 = 235,146 weights + biases</span>
+        </div>
+
+        <h3>Network Types at a Glance</h3>
+        <div class="net-compare">
+          <div class="net-card ann">
+            <div class="net-card-title">ANN</div>
+            <div class="net-card-full">Artificial Neural Network</div>
+            <div class="net-card-desc">Fully connected layers. Every neuron talks to every other. Good for tabular/structured data.</div>
+            <span class="net-card-use">📊 Tabular data</span>
+          </div>
+          <div class="net-card cnn">
+            <div class="net-card-title">CNN</div>
+            <div class="net-card-full">Convolutional Neural Network</div>
+            <div class="net-card-desc">Specialized for spatial data. Uses sliding filters instead of full connections. Sees patterns regardless of position.</div>
+            <span class="net-card-use">🖼️ Images, video</span>
+          </div>
+          <div class="net-card rnn">
+            <div class="net-card-title">RNN</div>
+            <div class="net-card-full">Recurrent Neural Network</div>
+            <div class="net-card-desc">Has memory of previous inputs. Processes sequences step by step. Suffers from forgetting long-term patterns.</div>
+            <span class="net-card-use">📝 Short sequences</span>
+          </div>
+          <div class="net-card lstm">
+            <div class="net-card-title">LSTM</div>
+            <div class="net-card-full">Long Short-Term Memory</div>
+            <div class="net-card-desc">Advanced RNN with gating. Has a "cell state" belt that carries important information across long sequences.</div>
+            <span class="net-card-use">🧠 Long sequences, NLP</span>
+          </div>
+          <div class="net-card gru">
+            <div class="net-card-title">GRU</div>
+            <div class="net-card-full">Gated Recurrent Unit</div>
+            <div class="net-card-desc">Simpler LSTM. Merges cell state and hidden state. Fewer parameters, trains faster, similar performance.</div>
+            <span class="net-card-use">⚡ Efficient sequences</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="sec-card" id="m1-s3">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-p">§ 03</span>
+        <span class="sec-title">Mathematical Logic Made Simple</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>Step 1: The Weighted Sum</h3>
+        <div class="math-box">
+          <div class="math-eq">z = w₁x₁ + w₂x₂ + w₃x₃ + b</div>
+          <div class="math-note"><strong>z</strong> = raw score before decision (called "logit" or "pre-activation") | <strong>w</strong> = importance weight | <strong>x</strong> = input value | <strong>b</strong> = bias (baseline offset)<br><br>In matrix shorthand: <code>z = W·x + b</code> — same thing, just faster to compute.</div>
+        </div>
+        <p>The <strong>bias b</strong> shifts the neuron's "firing threshold." Without bias, the decision boundary must pass through the origin. Bias lets the neuron say: <em>"Even with zero inputs, I lean towards firing (or not)."</em></p>
+
+        <h3>Step 2: Activation Functions</h3>
+        <p>Without activation functions, stacking 100 linear layers = <strong>one linear layer</strong>. Activations inject non-linearity so the network can model curves, spirals, and complex patterns.</p>
+        <table class="dtable">
+          <thead><tr><th>Name</th><th>Formula</th><th>Range</th><th>Use When</th><th>Problem</th></tr></thead>
+          <tbody>
+            <tr><td><strong class="hl-g">ReLU</strong></td><td><code>max(0, z)</code></td><td>[0, ∞)</td><td>Default for hidden layers</td><td>Dying neurons (see §04)</td></tr>
+            <tr><td><strong class="hl-o">Leaky ReLU</strong></td><td><code>max(0.01z, z)</code></td><td>(-∞, ∞)</td><td>Deep networks, ReLU alternative</td><td>Near-zero for negatives</td></tr>
+            <tr><td><strong class="hl-b">Sigmoid</strong></td><td><code>1/(1+e⁻ᶻ)</code></td><td>(0, 1)</td><td>Binary output (yes/no)</td><td>Vanishing gradient, slow</td></tr>
+            <tr><td><strong class="hl-y">Tanh</strong></td><td><code>(eᶻ-e⁻ᶻ)/(eᶻ+e⁻ᶻ)</code></td><td>(-1, 1)</td><td>RNNs, zero-centered needed</td><td>Still saturates</td></tr>
+            <tr><td><strong class="hl-p">Softmax</strong></td><td><code>eᶻⁱ / Σeᶻʲ</code></td><td>(0, 1), sum=1</td><td>Multi-class output only</td><td>Not for hidden layers</td></tr>
+            <tr><td><strong class="hl-c">GELU</strong></td><td><code>z·Φ(z)</code></td><td>(-∞, ∞)</td><td>Transformers, BERT, GPT</td><td>Slower to compute</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Step 3: Why Non-Linearity is Mandatory</h3>
+        <div class="math-box">
+          <div class="math-eq">Linear(Linear(x)) = W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁+b₂)</div>
+          <div class="math-note">This is just ONE linear layer with W=(W₂W₁) and b=(W₂b₁+b₂). Depth with no activation = zero benefit. <strong>Activations are what give depth its power.</strong></div>
+        </div>
+
+        <h3>Step 4: Counting Parameters (Model Size)</h3>
+        <div class="math-box">
+          <div class="math-eq">Params per Linear layer = (input_size × output_size) + output_size</div>
+          <div class="math-note">Linear(784→256): 784×256 weights + 256 biases = <strong>200,960 params</strong><br>GPT-3 has 175 billion parameters. BERT-base has 110 million.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="sec-card" id="m1-s4">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-r">§ 04</span>
+        <span class="sec-title">Troubleshooting &amp; Bottlenecks</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <table class="dtable">
+          <thead><tr><th>Problem</th><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-r">Dying ReLU</strong></td>
+              <td>Loss stops improving, neurons output 0 forever</td>
+              <td>Large negative weighted sum → ReLU outputs 0 → gradient=0 → no learning</td>
+              <td>Use <code>LeakyReLU(0.01)</code> or He initialization</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-r">Vanishing Gradient</strong></td>
+              <td>Early layers don't learn; only last layers improve</td>
+              <td>Sigmoid/Tanh saturate → tiny gradients multiplied many times → ≈0</td>
+              <td>Use ReLU + Residual connections; use BatchNorm</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-r">Overfitting</strong></td>
+              <td>Train accuracy: 99%, Val accuracy: 60%</td>
+              <td>Network memorizes training data instead of learning patterns</td>
+              <td>Dropout(0.3–0.5), L2 weight_decay, more data, early stopping</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-r">Symmetry Problem</strong></td>
+              <td>All neurons learn identically, no diversity</td>
+              <td>All weights initialized to same value (e.g., all zeros)</td>
+              <td>Random initialization: He for ReLU, Xavier for Sigmoid</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-r">Exploding Gradients</strong></td>
+              <td>Loss becomes NaN; weights go to ±infinity</td>
+              <td>Large learning rate + deep network → gradients multiply and explode</td>
+              <td><code>clip_grad_norm_(params, max_norm=1.0)</code> + lower LR</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout cl-warn"><span class="cl-label">⚠️ golden rule</span>If your loss shows <code>nan</code>, your gradients exploded. If your loss stops at a high number and never moves, your gradients vanished or neurons are dead. These are two opposite problems with very different fixes.</div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="sec-card" id="m1-s5">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-y">§ 05</span>
+        <span class="sec-title">Practical Code Blueprint — Production MLP in PyTorch</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── COMPLETE PRODUCTION MLP ─────────────────────────────────────────────
+# Works for any tabular classification task. Replace input/output sizes.</span>
+
+<span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">import</span> torch.optim <span class="kw">as</span> optim
+
+<span class="kw">class</span> <span class="cls">MLP</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, input_size, hidden_sizes, output_size, dropout=<span class="num">0.3</span>):
+        super().<span class="fn">__init__</span>()
+        layers, prev = [], input_size
+        <span class="kw">for</span> h <span class="kw">in</span> hidden_sizes:
+            layers += [
+                nn.<span class="fn">Linear</span>(prev, h),        <span class="cm"># z = Wx + b</span>
+                nn.<span class="fn">BatchNorm1d</span>(h),          <span class="cm"># normalize activations</span>
+                nn.<span class="fn">ReLU</span>(),                   <span class="cm"># non-linearity</span>
+                nn.<span class="fn">Dropout</span>(dropout),         <span class="cm"># prevent overfitting</span>
+            ]
+            prev = h
+        layers.append(nn.<span class="fn">Linear</span>(prev, output_size))
+        self.net = nn.<span class="fn">Sequential</span>(*layers)
+        self.<span class="fn">_init_weights</span>()
+
+    <span class="kw">def</span> <span class="fn">_init_weights</span>(self):
+        <span class="kw">for</span> m <span class="kw">in</span> self.<span class="fn">modules</span>():
+            <span class="kw">if</span> isinstance(m, nn.Linear):
+                nn.init.<span class="fn">kaiming_normal_</span>(m.weight)  <span class="cm"># He init for ReLU</span>
+                nn.init.<span class="fn">zeros_</span>(m.bias)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="kw">return</span> self.<span class="fn">net</span>(x)
+
+<span class="cm"># ── INSTANTIATE ─────────────────────────────────────────────────────────</span>
+model = <span class="fn">MLP</span>(<span class="num">784</span>, [<span class="num">256</span>, <span class="num">128</span>, <span class="num">64</span>], <span class="num">10</span>)
+criterion = nn.<span class="fn">CrossEntropyLoss</span>()     <span class="cm"># includes Softmax internally</span>
+optimizer = optim.<span class="fn">Adam</span>(model.<span class="fn">parameters</span>(), lr=<span class="num">1e-3</span>, weight_decay=<span class="num">1e-4</span>)
+
+<span class="cm"># ── TRAINING LOOP ───────────────────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">train_step</span>(model, x, y):
+    model.<span class="fn">train</span>()
+    optimizer.<span class="fn">zero_grad</span>()                    <span class="cm"># clear old gradients</span>
+    logits = <span class="fn">model</span>(x)                         <span class="cm"># forward pass</span>
+    loss = <span class="fn">criterion</span>(logits, y)               <span class="cm"># compute loss</span>
+    loss.<span class="fn">backward</span>()                           <span class="cm"># backprop (auto!)</span>
+    nn.utils.<span class="fn">clip_grad_norm_</span>(model.<span class="fn">parameters</span>(), <span class="num">1.0</span>)  <span class="cm"># clip</span>
+    optimizer.<span class="fn">step</span>()                          <span class="cm"># update weights</span>
+    <span class="kw">return</span> loss.<span class="fn">item</span>()
+
+<span class="cm"># ── SHAPE CHECK ─────────────────────────────────────────────────────────</span>
+x_test = torch.<span class="fn">randn</span>(<span class="num">32</span>, <span class="num">784</span>)    <span class="cm"># batch of 32 flat images</span>
+<span class="fn">print</span>(model(x_test).shape)         <span class="cm"># → torch.Size([32, 10]) ✓</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ M1 -->
+    <div class="sec-card" id="m1-quiz">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)">QUIZ</span>
+        <span class="sec-title">Module 1 Revision Quiz — 15 Questions</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body open">
+        <div class="quiz-wrap" id="quiz-m1"></div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar">
+      <div class="nm-tag">// module 01 complete</div>
+      <h3>Ready to see how the network actually <em>learns</em>?</h3>
+      <p>Module 2 covers Loss Functions, Gradient Descent, Backpropagation, and the Adam Optimizer — the engine behind every AI system.</p>
+      <button class="btn-next" onclick="gotoModule(2)">→ Go to Module 2: The Training Loop</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 2 — THE TRAINING LOOP
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel" id="mod2">
+  <div class="mod-hero">
+    <div class="mod-eyebrow">// MODULE 02 · TRAINING</div>
+    <div class="mod-title">The Training Loop<br><span class="accent">(Loss · Gradients · Backprop · Adam)</span></div>
+    <div class="mod-desc">This is where a neural network actually learns. Understand exactly how the network measures its own mistakes, calculates which direction to improve, and updates its weights step by step.</div>
+    <div class="tag-row">
+      <span class="tag tag-r">Loss Functions</span><span class="tag tag-o">Gradient Descent</span>
+      <span class="tag tag-p">Backpropagation</span><span class="tag tag-b">Learning Rate</span>
+      <span class="tag tag-g">Adam Optimizer</span><span class="tag tag-y">Chain Rule</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <div class="sec-card" id="m2-s1">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-g">§ 01</span>
+        <span class="sec-title">Intuition — The Blindfolded Hiker Finding the Valley</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The Problem: The Network Has No Idea It's Wrong</h3>
+        <p>After a forward pass, the network outputs numbers. It has no way to know if they're right or wrong unless we <strong>measure the error</strong> and tell it how to fix itself.</p>
+
+        <h3>Analogy: Blindfolded Hiker on a Mountain</h3>
+        <p>Imagine you're blindfolded on a hilly landscape and must find the lowest valley (the minimum error). You can't see, but you can <em>feel the slope under your feet</em>. Your strategy:</p>
+        <ul>
+          <li>Feel which direction slopes downward most steeply</li>
+          <li>Take a small step in that direction</li>
+          <li>Repeat until you can't go lower</li>
+        </ul>
+        <p><strong>This IS gradient descent.</strong> The "slope" is the gradient. The "step size" is the learning rate. The "valley" is minimum loss.</p>
+        <div class="callout cl-warn"><span class="cl-label">⚠️ the catch</span>If your steps are too BIG, you jump over the valley to the other side. Too SMALL, and you'll take millions of steps and may get stuck in a small local dip, not the true lowest valley. <strong>Learning rate is the most critical hyperparameter to tune.</strong></div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m2-s2">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-b">§ 02</span>
+        <span class="sec-title">Visual Mechanics — Backpropagation Step by Step</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The Loss Surface</h3>
+        <!-- Loss curve SVG -->
+        <div class="anim-wrap">
+          <svg width="580" height="200" viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lossFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff4f6b" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#ff4f6b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="50" y1="20" x2="50" y2="170" stroke="#1e2535" stroke-width="1"/>
+            <line x1="50" y1="170" x2="550" y2="170" stroke="#1e2535" stroke-width="1"/>
+            <line x1="50" y1="50" x2="550" y2="50" stroke="#1e2535" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <line x1="50" y1="90" x2="550" y2="90" stroke="#1e2535" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <line x1="50" y1="130" x2="550" y2="130" stroke="#1e2535" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <!-- Labels -->
+            <text x="30" y="54" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">1.5</text>
+            <text x="30" y="94" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">1.0</text>
+            <text x="30" y="134" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">0.5</text>
+            <text x="30" y="174" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">0.0</text>
+            <text x="12" y="110" font-family="JetBrains Mono" font-size="8" fill="#525a6e" transform="rotate(-90,12,110)">LOSS</text>
+            <text x="300" y="190" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">TRAINING EPOCHS</text>
+            <!-- Train loss curve -->
+            <polyline points="50,30 100,45 150,65 200,85 250,105 300,120 350,132 400,140 450,145 500,148 550,150"
+              fill="none" stroke="#ff4f6b" stroke-width="2"/>
+            <!-- Val loss curve -->
+            <polyline points="50,35 100,50 150,72 200,95 250,118 300,138 350,155 400,168 450,166 500,165 550,164"
+              fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="6,3"/>
+            <!-- Overfit zone -->
+            <rect x="350" y="20" width="200" height="150" fill="#ff4f6b" fill-opacity="0.04"/>
+            <text x="450" y="40" font-family="JetBrains Mono" font-size="9" fill="#ff4f6b" text-anchor="middle">OVERFITTING</text>
+            <text x="450" y="52" font-family="JetBrains Mono" font-size="9" fill="#ff4f6b" text-anchor="middle">ZONE →</text>
+            <!-- Legend -->
+            <line x1="60" y1="185" x2="90" y2="185" stroke="#ff4f6b" stroke-width="2"/>
+            <text x="95" y="188" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">Train Loss</text>
+            <line x1="170" y1="185" x2="200" y2="185" stroke="#ffd166" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="205" y="188" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">Val Loss</text>
+          </svg>
+          <div class="anim-caption">Training loss drops steadily. When val loss starts rising while train keeps dropping = overfitting</div>
+        </div>
+
+        <h3>Backpropagation Flow</h3>
+        <div class="diagram">
+<span class="d-g">FORWARD PASS (left to right) — compute outputs and save intermediate values</span>
+<span class="d-g">─────────────────────────────────────────────────────────────────────────</span>
+  x → [Layer1: z¹=W¹x+b¹, a¹=ReLU(z¹)] → [Layer2: z²=W²a¹+b², a²=ReLU(z²)] → ŷ
+                                                                                   ↓
+                                                               Loss L = -log(ŷ_true)
+
+<span class="d-r">BACKWARD PASS (right to left) — chain rule propagates the error gradient</span>
+<span class="d-r">─────────────────────────────────────────────────────────────────────────</span>
+  ∂L/∂ŷ = -1/ŷ_true            ← gradient of loss w.r.t. output
+
+  ∂L/∂z² = ∂L/∂ŷ · ∂ŷ/∂z²    ← backprop through softmax
+  ∂L/∂W² = ∂L/∂z² · a¹ᵀ      ← gradient for W²  ← <span class="d-g">UPDATE THIS WEIGHT</span>
+  ∂L/∂b² = ∂L/∂z²             ← gradient for b²
+
+  ∂L/∂a¹ = W²ᵀ · ∂L/∂z²      ← send gradient to previous layer
+  ∂L/∂z¹ = ∂L/∂a¹ · ReLU'(z¹) ← ReLU derivative: 1 if z>0, else 0
+  ∂L/∂W¹ = ∂L/∂z¹ · xᵀ       ← gradient for W¹  ← <span class="d-g">UPDATE THIS WEIGHT</span>
+
+<span class="d-y">WEIGHT UPDATE</span>
+<span class="d-y">─────────────────────────────────────────────────────────────────────────</span>
+  W_new = W_old - lr × ∂L/∂W      ← subtract gradient × learning rate
+  (gradient points UPHILL, so we go in the OPPOSITE direction)
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m2-s3">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-p">§ 03</span>
+        <span class="sec-title">Mathematical Logic — Loss Functions &amp; Optimizers</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>Loss Functions</h3>
+        <table class="dtable">
+          <thead><tr><th>Loss</th><th>Formula</th><th>Use For</th></tr></thead>
+          <tbody>
+            <tr><td><strong class="hl-r">MSE</strong><br><small>Mean Squared Error</small></td><td><code>(1/n)·Σ(y - ŷ)²</code></td><td>Regression (predicting a number)</td></tr>
+            <tr><td><strong class="hl-b">Cross-Entropy</strong><br><small>Log Loss</small></td><td><code>-Σ y·log(ŷ)</code></td><td>Classification (one correct class)</td></tr>
+            <tr><td><strong class="hl-g">Binary Cross-Entropy</strong></td><td><code>-[y·log(ŷ)+(1-y)·log(1-ŷ)]</code></td><td>Binary yes/no problems</td></tr>
+            <tr><td><strong class="hl-o">MAE</strong><br><small>Mean Abs Error</small></td><td><code>(1/n)·Σ|y - ŷ|</code></td><td>Regression, robust to outliers</td></tr>
+          </tbody>
+        </table>
+        <h3>Optimizers — From Vanilla to Adam</h3>
+        <div class="math-box">
+          <div class="math-eq">SGD:  W = W - lr · ∂L/∂W</div>
+          <div class="math-note">Simple. Noisy. Can escape local minima but slow to converge.</div>
+        </div>
+        <div class="math-box">
+          <div class="math-eq">Adam: uses moving averages of gradient (m) and squared gradient (v)</div>
+          <div class="math-note">m = β₁·m + (1-β₁)·g &nbsp;&nbsp;&nbsp; v = β₂·v + (1-β₂)·g²<br>W = W - lr · m̂/√(v̂+ε)<br><br>Adam adapts the learning rate <em>per parameter</em>. Rarely needs tuning. Default: lr=1e-3, β₁=0.9, β₂=0.999.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m2-s4">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-r">§ 04</span>
+        <span class="sec-title">Troubleshooting — Learning Rate, NaN Loss, Slow Training</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <table class="dtable">
+          <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Loss = NaN immediately</td><td>Learning rate too high, bad init</td><td>Lower lr to 1e-4, check input normalization</td></tr>
+            <tr><td>Loss oscillates wildly</td><td>lr too high, batch size too small</td><td>Reduce lr, increase batch size, use Adam</td></tr>
+            <tr><td>Loss plateaus early</td><td>lr too low, dead neurons, wrong loss fn</td><td>LR scheduler, check activation, verify loss matches task</td></tr>
+            <tr><td>Train perfect, Val bad</td><td>Overfitting</td><td>Dropout, weight_decay, more data, early stopping</td></tr>
+            <tr><td>Both losses high (underfitting)</td><td>Model too small, too few epochs</td><td>Add more layers/neurons, train longer</td></tr>
+          </tbody>
+        </table>
+        <div class="callout cl-ok"><span class="cl-label">✅ best practice</span>Always start with <code>lr=1e-3</code> and Adam. Plot both train AND val loss every epoch. If they diverge, you're overfitting. If neither drops, you're underfitting.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m2-s5">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-y">§ 05</span>
+        <span class="sec-title">Code Blueprint — Full Training Loop</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── COMPLETE TRAINING LOOP WITH VALIDATION ───────────────────────────</span>
+<span class="kw">def</span> <span class="fn">train</span>(model, train_loader, val_loader, epochs=<span class="num">50</span>):
+    criterion = nn.<span class="fn">CrossEntropyLoss</span>()
+    optimizer = optim.<span class="fn">Adam</span>(model.<span class="fn">parameters</span>(), lr=<span class="num">1e-3</span>, weight_decay=<span class="num">1e-4</span>)
+    scheduler = optim.lr_scheduler.<span class="fn">ReduceLROnPlateau</span>(optimizer, patience=<span class="num">5</span>)
+
+    best_val, history = <span class="num">float</span>(<span class="str">'inf'</span>), {<span class="str">'train'</span>:[], <span class="str">'val'</span>:[]}
+
+    <span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(epochs):
+        <span class="cm"># ── TRAIN ──────────────────────────────────────────────────────</span>
+        model.<span class="fn">train</span>()    <span class="cm"># enables dropout, batchnorm training mode</span>
+        train_loss = <span class="num">0.0</span>
+        <span class="kw">for</span> x, y <span class="kw">in</span> train_loader:
+            optimizer.<span class="fn">zero_grad</span>()          <span class="cm"># MUST clear old gradients</span>
+            loss = <span class="fn">criterion</span>(<span class="fn">model</span>(x), y)  <span class="cm"># forward + loss</span>
+            loss.<span class="fn">backward</span>()               <span class="cm"># compute all gradients</span>
+            nn.utils.<span class="fn">clip_grad_norm_</span>(model.<span class="fn">parameters</span>(), <span class="num">1.0</span>)
+            optimizer.<span class="fn">step</span>()              <span class="cm"># update weights</span>
+            train_loss += loss.<span class="fn">item</span>()
+
+        <span class="cm"># ── VALIDATE ───────────────────────────────────────────────────</span>
+        model.<span class="fn">eval</span>()     <span class="cm"># disables dropout, uses running stats for batchnorm</span>
+        val_loss = <span class="num">0.0</span>
+        <span class="kw">with</span> torch.<span class="fn">no_grad</span>():    <span class="cm"># no gradient tracking (saves memory)</span>
+            <span class="kw">for</span> x, y <span class="kw">in</span> val_loader:
+                val_loss += <span class="fn">criterion</span>(<span class="fn">model</span>(x), y).<span class="fn">item</span>()
+
+        avg_t = train_loss / <span class="fn">len</span>(train_loader)
+        avg_v = val_loss   / <span class="fn">len</span>(val_loader)
+        history[<span class="str">'train'</span>].<span class="fn">append</span>(avg_t)
+        history[<span class="str">'val'</span>].<span class="fn">append</span>(avg_v)
+        scheduler.<span class="fn">step</span>(avg_v)    <span class="cm"># reduce LR if val_loss plateaus</span>
+
+        <span class="kw">if</span> avg_v &lt; best_val:
+            best_val = avg_v
+            torch.<span class="fn">save</span>(model.<span class="fn">state_dict</span>(), <span class="str">'best_model.pth'</span>)
+
+        <span class="fn">print</span>(<span class="str">f"Epoch {epoch+1:03d} | train={avg_t:.4f} val={avg_v:.4f}"</span>)
+    <span class="kw">return</span> history</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m2-quiz">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)">QUIZ</span>
+        <span class="sec-title">Module 2 Revision Quiz — 15 Questions</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body open">
+        <div class="quiz-wrap" id="quiz-m2"></div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar">
+      <div class="nm-tag">// module 02 complete</div>
+      <h3>Now let's see how computers <em>see</em>.</h3>
+      <p>Module 3 covers CNNs — how sliding filters detect patterns in images regardless of where they appear.</p>
+      <button class="btn-next" onclick="gotoModule(3)">→ Go to Module 3: Computer Vision (CNN)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 3 — COMPUTER VISION (CNN)
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel" id="mod3">
+  <div class="mod-hero">
+    <div class="mod-eyebrow">// MODULE 03 · COMPUTER VISION</div>
+    <div class="mod-title">Computer Vision<br><span class="accent">(CNN — Convolutional Neural Network)</span></div>
+    <div class="mod-desc">Discover why CNNs revolutionized image recognition. Learn how filters slide over images detecting edges, textures and shapes — and how pooling shrinks images while keeping the important information.</div>
+    <div class="tag-row">
+      <span class="tag tag-b">Convolution</span><span class="tag tag-b">Filters/Kernels</span>
+      <span class="tag tag-g">Padding</span><span class="tag tag-g">Stride</span>
+      <span class="tag tag-p">Max Pooling</span><span class="tag tag-o">Feature Maps</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <div class="sec-card" id="m3-s1">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-g">§ 01</span>
+        <span class="sec-title">Intuition — Why Not Just Use an ANN for Images?</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The ANN Problem with Images</h3>
+        <p>A 256×256 color image has 256×256×3 = <strong>196,608 input values</strong>. A first ANN layer with 1000 neurons would need 196,608 × 1000 = <strong>196 million weights</strong> — just for one layer. This is computationally insane AND it doesn't work well because an ANN treats every pixel as completely independent from its neighbors.</p>
+
+        <h3>The CNN Solution: The Spotlight Analogy</h3>
+        <p>Imagine reading a document with a small <strong>spotlight/magnifying glass</strong> that you slide across the page. The magnifying glass:</p>
+        <ul>
+          <li>Looks at a <strong>small patch</strong> (e.g., 3×3 pixels) at a time</li>
+          <li>Detects a specific pattern within that patch (e.g., "is there a vertical edge here?")</li>
+          <li>Slides across the <strong>entire image</strong>, checking every location</li>
+          <li>Produces a map showing WHERE that pattern appears</li>
+        </ul>
+        <p>This spotlight is called a <strong>filter</strong> or <strong>kernel</strong>. A CNN learns dozens of these filters — one for detecting horizontal edges, one for vertical edges, one for corners, etc.</p>
+        <div class="callout cl-ok"><span class="cl-label">✅ key advantage</span>The same filter works ANYWHERE in the image. If a "horizontal edge" filter works in the top-left, it works in the bottom-right too. This property is called <strong>translation invariance</strong> and it massively reduces the number of parameters needed.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m3-s2">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-b">§ 02</span>
+        <span class="sec-title">Visual Mechanics — Convolution, Pooling &amp; Architecture</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>How a 3×3 Filter Slides Over a 5×5 Image</h3>
+        <div class="diagram">
+<span class="d-b">INPUT IMAGE (5×5)      FILTER (3×3)         OUTPUT FEATURE MAP (3×3)</span>
+<span class="d-b">─────────────────────────────────────────────────────────────────────────</span>
+
+  ┌─────────────────┐   ┌───────────┐         ┌─────────────┐
+  │ <span class="d-g"> 1  2  3  0  1 </span>│   │<span class="d-y"> 1  0 -1  </span>│         │  <span class="d-g">?</span>  ?  ?  │
+  │ <span class="d-g"> 0  4  6  2  3 </span>│ × │<span class="d-y"> 2  0 -2  </span>│  ──→    │  ?  ?  ?  │
+  │ <span class="d-g"> 1  5  2  1  0 </span>│   │<span class="d-y"> 1  0 -1  </span>│         │  ?  ?  ?  │
+  │  2  1  3  4  2 │   └───────────┘         └─────────────┘
+  │  0  2  1  3  5 │   (Sobel vertical       (detects vertical
+  └─────────────────┘    edge detector)        edges in image)
+
+<span class="d-g">Step 1: Position filter at top-left corner (positions 0,0 to 2,2)</span>
+
+  Patch:  1  2  3        Filter:  1  0  -1
+           0  4  6                 2  0  -2
+           1  5  2                 1  0  -1
+
+  Multiply element-wise and sum:
+  (1×1)+(2×0)+(3×-1) + (0×2)+(4×0)+(6×-2) + (1×1)+(5×0)+(2×-1)
+  = 1 + 0 - 3 + 0 + 0 - 12 + 1 + 0 - 2 = <span class="d-y">-15</span>  ← feature map[0][0]
+
+<span class="d-g">Slide filter 1 step right → compute feature map[0][1]</span>
+<span class="d-g">Continue until filter has covered all valid positions.</span>
+
+  Output size formula: <span class="d-y">out = (input - filter + 2×padding) / stride + 1</span>
+  5×5 input, 3×3 filter, padding=0, stride=1: (5-3+0)/1+1 = <span class="d-g">3</span> → 3×3 output
+        </div>
+
+        <h3>Padding — Keeping the Size</h3>
+        <div class="diagram">
+<span class="d-b">WITHOUT PADDING (valid)          WITH PADDING=1 (same)</span>
+<span class="d-b">──────────────────────────────────────────────────────────</span>
+
+  5×5 → filter 3×3 → 3×3 ✗      0 0 0 0 0 0 0      ← pad of zeros added
+  (shrinks! edges lost)          0 <span class="d-g">1 2 3 0 1</span> 0
+                                 0 <span class="d-g">0 4 6 2 3</span> 0      5×5 → filter 3×3 → 5×5 ✓
+                                 0 <span class="d-g">1 5 2 1 0</span> 0      (same size preserved!)
+                                 0 <span class="d-g">2 1 3 4 2</span> 0
+                                 0 <span class="d-g">0 2 1 3 5</span> 0
+                                 0 0 0 0 0 0 0
+        </div>
+
+        <h3>Max Pooling — Shrinking While Keeping the Best</h3>
+        <div class="diagram">
+<span class="d-p">MAX POOLING (2×2, stride=2)</span>
+<span class="d-p">─────────────────────────────────────────────────────────────────</span>
+
+  Feature Map (4×4):                After MaxPool (2×2):
+
+  ┌──────────────────┐              ┌─────────┐
+  │ <span class="d-g">1  3</span>  │  <span class="d-g">2  5</span>  │              │  <span class="d-g">3</span>  │  <span class="d-g">5</span>  │
+  │ <span class="d-g">0  2</span>  │  <span class="d-g">4  1</span>  │     →        │  <span class="d-g">8</span>  │  <span class="d-g">6</span>  │
+  ├──────────────────┤              └─────────┘
+  │ <span class="d-g">5  8</span>  │  <span class="d-g">3  6</span>  │
+  │ <span class="d-g">2  1</span>  │  <span class="d-g">0  4</span>  │
+  └──────────────────┘
+
+  Top-left  2×2 patch: max(1,3,0,2) = <span class="d-y">3</span>
+  Top-right 2×2 patch: max(2,5,4,1) = <span class="d-y">5</span>
+  Bot-left  2×2 patch: max(5,8,2,1) = <span class="d-y">8</span>
+  Bot-right 2×2 patch: max(3,6,0,4) = <span class="d-y">6</span>
+
+  Reduces spatial size by 2×. Keeps strongest activations (most detected feature).
+        </div>
+
+        <!-- CNN Architecture SVG -->
+        <div class="anim-wrap">
+          <svg width="620" height="200" viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <style>.lbl{font-family:'JetBrains Mono',monospace;font-size:9px;fill:#525a6e;text-anchor:middle}</style>
+            </defs>
+            <!-- Input Image -->
+            <rect x="20" y="40" width="50" height="120" fill="#040608" stroke="#4d9fff" stroke-width="1.5" rx="2"/>
+            <rect x="26" y="46" width="50" height="120" fill="#040608" stroke="#4d9fff" stroke-width="1" rx="2" opacity="0.6"/>
+            <rect x="32" y="52" width="50" height="120" fill="#040608" stroke="#4d9fff" stroke-width="1" rx="2" opacity="0.3"/>
+            <text x="57" y="185" class="lbl">Input</text>
+            <text x="57" y="195" class="lbl">32×32×3</text>
+            <!-- Arrow -->
+            <line x1="85" y1="112" x2="115" y2="112" stroke="#1e2535" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="100" y="106" class="lbl">Conv</text>
+            <text x="100" y="117" class="lbl">+ReLU</text>
+            <!-- Feature maps 1 -->
+            <rect x="120" y="50" width="40" height="100" fill="#040608" stroke="#00ff88" stroke-width="1.5" rx="2"/>
+            <rect x="126" y="55" width="40" height="100" fill="#040608" stroke="#00ff88" stroke-width="1" rx="2" opacity="0.7"/>
+            <rect x="132" y="60" width="40" height="100" fill="#040608" stroke="#00ff88" stroke-width="1" rx="2" opacity="0.5"/>
+            <rect x="138" y="65" width="40" height="100" fill="#040608" stroke="#00ff88" stroke-width="1" rx="2" opacity="0.3"/>
+            <text x="165" y="185" class="lbl">Conv1</text>
+            <text x="165" y="195" class="lbl">30×30×32</text>
+            <!-- Arrow -->
+            <line x1="195" y1="112" x2="220" y2="112" stroke="#1e2535" stroke-width="1.5"/>
+            <text x="207" y="106" class="lbl">MaxPool</text>
+            <!-- Feature maps 2 -->
+            <rect x="225" y="65" width="32" height="80" fill="#040608" stroke="#00ff88" stroke-width="1.5" rx="2"/>
+            <rect x="231" y="70" width="32" height="80" fill="#040608" stroke="#00ff88" stroke-width="1" rx="2" opacity="0.6"/>
+            <rect x="237" y="75" width="32" height="80" fill="#040608" stroke="#00ff88" stroke-width="1" rx="2" opacity="0.3"/>
+            <text x="253" y="185" class="lbl">Pool1</text>
+            <text x="253" y="195" class="lbl">15×15×32</text>
+            <!-- Arrow -->
+            <line x1="275" y1="112" x2="305" y2="112" stroke="#1e2535" stroke-width="1.5"/>
+            <text x="290" y="106" class="lbl">Conv</text>
+            <text x="290" y="117" class="lbl">+ReLU</text>
+            <!-- Feature maps 3 -->
+            <rect x="310" y="72" width="25" height="65" fill="#040608" stroke="#b06fff" stroke-width="1.5" rx="2"/>
+            <rect x="316" y="77" width="25" height="65" fill="#040608" stroke="#b06fff" stroke-width="1" rx="2" opacity="0.7"/>
+            <rect x="322" y="82" width="25" height="65" fill="#040608" stroke="#b06fff" stroke-width="1" rx="2" opacity="0.5"/>
+            <rect x="328" y="87" width="25" height="65" fill="#040608" stroke="#b06fff" stroke-width="1" rx="2" opacity="0.3"/>
+            <text x="345" y="185" class="lbl">Conv2</text>
+            <text x="345" y="195" class="lbl">13×13×64</text>
+            <!-- Arrow -->
+            <line x1="365" y1="112" x2="390" y2="112" stroke="#1e2535" stroke-width="1.5"/>
+            <text x="377" y="106" class="lbl">MaxPool</text>
+            <!-- Feature maps 4 -->
+            <rect x="395" y="80" width="18" height="50" fill="#040608" stroke="#b06fff" stroke-width="1.5" rx="2"/>
+            <rect x="400" y="85" width="18" height="50" fill="#040608" stroke="#b06fff" stroke-width="1" rx="2" opacity="0.5"/>
+            <text x="409" y="185" class="lbl">Pool2</text>
+            <text x="409" y="195" class="lbl">6×6×64</text>
+            <!-- Arrow -->
+            <line x1="425" y1="112" x2="455" y2="112" stroke="#1e2535" stroke-width="1.5"/>
+            <text x="440" y="106" class="lbl">Flatten</text>
+            <!-- FC -->
+            <rect x="460" y="85" width="20" height="55" fill="#040608" stroke="#ffd166" stroke-width="1.5" rx="3"/>
+            <text x="470" y="185" class="lbl">FC</text>
+            <text x="470" y="195" class="lbl">Dense</text>
+            <!-- Output -->
+            <line x1="485" y1="112" x2="510" y2="112" stroke="#1e2535" stroke-width="1.5"/>
+            <rect x="515" y="95" width="20" height="35" fill="#040608" stroke="#ff4f6b" stroke-width="1.5" rx="3"/>
+            <text x="525" y="185" class="lbl">Output</text>
+            <text x="525" y="195" class="lbl">10 classes</text>
+            <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1e2535"/></marker></defs>
+          </svg>
+          <div class="anim-caption">CNN: Conv layers extract features → Pooling reduces size → Flatten → Dense layers → Output</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m3-s3">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-p">§ 03</span>
+        <span class="sec-title">Mathematical Logic — Convolution &amp; Output Size Formula</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="math-box">
+          <div class="math-eq">Output Size = ⌊(Input - Kernel + 2×Padding) / Stride⌋ + 1</div>
+          <div class="math-note">Input=28, Kernel=3, Padding=1, Stride=1: (28-3+2)/1+1 = <strong>28</strong> (same padding keeps size)<br>Input=28, Kernel=3, Padding=0, Stride=2: (28-3+0)/2+1 = <strong>13</strong> (shrinks image by ~2x)</div>
+        </div>
+        <div class="math-box">
+          <div class="math-eq">CNN Parameters: (Kernel_H × Kernel_W × In_Channels + 1) × Out_Channels</div>
+          <div class="math-note">Conv2d(3→32, kernel=3×3): (3×3×3+1)×32 = <strong>896 parameters</strong><br>Compare to Linear: 28×28×3 → 32 neurons = 75,296 parameters. CNN is <strong>84× more efficient!</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m3-s4">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-r">§ 04</span>
+        <span class="sec-title">Troubleshooting — CNN-Specific Problems</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <table class="dtable">
+          <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong class="hl-r">Feature map too small early</strong></td><td>Too many pooling layers, large stride, no padding</td><td>Add padding=1, reduce pooling, check size with formula</td></tr>
+            <tr><td><strong class="hl-r">Model doesn't generalize</strong></td><td>Overfitting on small image dataset</td><td>Data augmentation (flip, rotate, crop, color jitter)</td></tr>
+            <tr><td><strong class="hl-r">Training very slow</strong></td><td>Too many filters, large kernel sizes</td><td>Use standard 3×3 kernels, depthwise convolutions</td></tr>
+            <tr><td><strong class="hl-r">Wrong output size in flatten</strong></td><td>Miscalculated feature map size before FC layer</td><td>Print shape at each layer: <code>print(x.shape)</code> in forward()</td></tr>
+          </tbody>
+        </table>
+        <div class="callout cl-info"><span class="cl-label">💡 pro tip</span>Use <strong>transfer learning</strong>. A pretrained ResNet/VGG trained on ImageNet already knows how to detect edges, textures, and objects. Fine-tune only the last few layers on your data. You get state-of-the-art results with 1% of the training time and data.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m3-s5">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-y">§ 05</span>
+        <span class="sec-title">Code Blueprint — CNN Image Classifier</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── CNN FOR IMAGE CLASSIFICATION ─────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cls">ConvNet</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, num_classes=<span class="num">10</span>):
+        super().<span class="fn">__init__</span>()
+        <span class="cm"># Feature Extractor: Conv → BN → ReLU → Pool blocks</span>
+        self.features = nn.<span class="fn">Sequential</span>(
+            nn.<span class="fn">Conv2d</span>(<span class="num">3</span>, <span class="num">32</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>),  <span class="cm"># 3→32 filters</span>
+            nn.<span class="fn">BatchNorm2d</span>(<span class="num">32</span>),
+            nn.<span class="fn">ReLU</span>(inplace=True),
+            nn.<span class="fn">MaxPool2d</span>(<span class="num">2</span>, <span class="num">2</span>),           <span class="cm"># 32×32 → 16×16</span>
+
+            nn.<span class="fn">Conv2d</span>(<span class="num">32</span>, <span class="num">64</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>),
+            nn.<span class="fn">BatchNorm2d</span>(<span class="num">64</span>),
+            nn.<span class="fn">ReLU</span>(inplace=True),
+            nn.<span class="fn">MaxPool2d</span>(<span class="num">2</span>, <span class="num">2</span>),           <span class="cm"># 16×16 → 8×8</span>
+
+            nn.<span class="fn">Conv2d</span>(<span class="num">64</span>, <span class="num">128</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>),
+            nn.<span class="fn">BatchNorm2d</span>(<span class="num">128</span>),
+            nn.<span class="fn">ReLU</span>(inplace=True),
+            nn.<span class="fn">AdaptiveAvgPool2d</span>((<span class="num">4</span>, <span class="num">4</span>))  <span class="cm"># → 4×4 regardless of input size</span>
+        )
+        <span class="cm"># Classifier: Flatten → FC layers</span>
+        self.classifier = nn.<span class="fn">Sequential</span>(
+            nn.<span class="fn">Flatten</span>(),              <span class="cm"># [B,128,4,4] → [B, 2048]</span>
+            nn.<span class="fn">Linear</span>(<span class="num">128</span>*<span class="num">4</span>*<span class="num">4</span>, <span class="num">256</span>),
+            nn.<span class="fn">ReLU</span>(),
+            nn.<span class="fn">Dropout</span>(<span class="num">0.4</span>),
+            nn.<span class="fn">Linear</span>(<span class="num">256</span>, num_classes)
+        )
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        x = self.<span class="fn">features</span>(x)         <span class="cm"># extract spatial features</span>
+        x = self.<span class="fn">classifier</span>(x)        <span class="cm"># classify</span>
+        <span class="kw">return</span> x
+
+model = <span class="fn">ConvNet</span>(num_classes=<span class="num">10</span>)
+x = torch.<span class="fn">randn</span>(<span class="num">8</span>, <span class="num">3</span>, <span class="num">32</span>, <span class="num">32</span>)   <span class="cm"># 8 RGB images 32×32</span>
+<span class="fn">print</span>(model(x).shape)              <span class="cm"># → [8, 10]</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m3-quiz">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)">QUIZ</span>
+        <span class="sec-title">Module 3 Revision Quiz — 15 Questions</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body open">
+        <div class="quiz-wrap" id="quiz-m3"></div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar">
+      <div class="nm-tag">// module 03 complete</div>
+      <h3>Images done — now let's handle <em>sequences</em>.</h3>
+      <p>Module 4: RNNs, LSTMs and GRUs — how neural networks remember the past to understand the present.</p>
+      <button class="btn-next" onclick="gotoModule(4)">→ Go to Module 4: Sequential Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 4 — SEQUENTIAL DATA (RNN / LSTM / GRU)
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel" id="mod4">
+  <div class="mod-hero">
+    <div class="mod-eyebrow">// MODULE 04 · SEQUENTIAL DATA</div>
+    <div class="mod-title">Sequential Data<br><span class="accent">(RNN · LSTM · GRU)</span></div>
+    <div class="mod-desc">How do neural networks understand that "I love Paris" has a different meaning depending on what came before? This module explains memory in neural networks — from basic RNNs to the gated memory of LSTMs and GRUs.</div>
+    <div class="tag-row">
+      <span class="tag tag-o">RNN</span><span class="tag tag-p">LSTM</span>
+      <span class="tag tag-g">GRU</span><span class="tag tag-b">Hidden State</span>
+      <span class="tag tag-r">Vanishing Gradient</span><span class="tag tag-y">Gating Mechanisms</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <div class="sec-card" id="m4-s1">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-g">§ 01</span>
+        <span class="sec-title">Intuition — Why Sequences Need Memory</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The Problem: Order Matters</h3>
+        <p>Consider these two sentences:</p>
+        <ul>
+          <li><em>"The dog bit the man."</em></li>
+          <li><em>"The man bit the dog."</em></li>
+        </ul>
+        <p>Same words. Completely different meaning. An ANN that treats each word independently can't distinguish these. <strong>Context requires memory of what came before.</strong></p>
+
+        <h3>The Analogy: Reading a Novel vs. Flashcards</h3>
+        <p>Imagine studying with flashcards (ANN): each card is independent, you study each one in isolation. Now imagine reading a mystery novel (RNN): every new sentence's meaning depends on everything you've read so far — who the characters are, what just happened, the tension that's been building.</p>
+        <p>An <strong>RNN</strong> is like the reader — it carries a <strong>"mental state"</strong> (hidden state) that gets updated with each new word, so it understands each word in the context of everything before it.</p>
+
+        <h3>The Three Architectures, Simply Explained</h3>
+        <div class="c-grid">
+          <div class="c-card">
+            <div class="c-icon">🔄</div>
+            <div class="c-title">RNN (Basic)</div>
+            <div class="c-desc">Has short-term memory. Reads sequence step by step, carries a "note" to the next step. <strong>Problem:</strong> forgets things from many steps ago (vanishing gradient).</div>
+          </div>
+          <div class="c-card">
+            <div class="c-icon">🗄️</div>
+            <div class="c-title">LSTM</div>
+            <div class="c-desc">Has a "filing cabinet" (cell state) for long-term memory AND a "working memory" (hidden state). Three gates control what to remember, forget, and output. Solves the vanishing gradient problem.</div>
+          </div>
+          <div class="c-card">
+            <div class="c-icon">⚡</div>
+            <div class="c-title">GRU</div>
+            <div class="c-desc">Simplified LSTM. Merges the two memory streams into one. Only two gates. Fewer parameters, trains faster, often performs similarly to LSTM. The pragmatic choice.</div>
+          </div>
+        </div>
+        <div class="callout cl-info"><span class="cl-label">💡 rule of thumb</span>Start with GRU. If performance isn't enough, switch to LSTM. Both will dramatically outperform vanilla RNN on any sequence longer than ~20 steps.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m4-s2">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-b">§ 02</span>
+        <span class="sec-title">Visual Mechanics — RNN vs LSTM vs GRU Unrolled</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>RNN — Unrolled Through Time</h3>
+        <!-- RNN SVG -->
+        <div class="anim-wrap">
+          <svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a2" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#525a6e"/></marker>
+            <marker id="a3" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ff8c42"/></marker></defs>
+            <!-- RNN cells -->
+            <g id="rnn-cell-1">
+              <rect x="30" y="60" width="90" height="60" rx="6" fill="#040608" stroke="#ff8c42" stroke-width="1.5"/>
+              <text x="75" y="82" font-family="JetBrains Mono" font-size="9" fill="#ff8c42" text-anchor="middle">RNN Cell</text>
+              <text x="75" y="96" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">t = 1</text>
+              <text x="75" y="108" font-family="JetBrains Mono" font-size="8" fill="#94a3b8" text-anchor="middle">tanh</text>
+            </g>
+            <g id="rnn-cell-2">
+              <rect x="180" y="60" width="90" height="60" rx="6" fill="#040608" stroke="#ff8c42" stroke-width="1.5"/>
+              <text x="225" y="82" font-family="JetBrains Mono" font-size="9" fill="#ff8c42" text-anchor="middle">RNN Cell</text>
+              <text x="225" y="96" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">t = 2</text>
+              <text x="225" y="108" font-family="JetBrains Mono" font-size="8" fill="#94a3b8" text-anchor="middle">tanh</text>
+            </g>
+            <g id="rnn-cell-3">
+              <rect x="330" y="60" width="90" height="60" rx="6" fill="#040608" stroke="#ff8c42" stroke-width="1.5"/>
+              <text x="375" y="82" font-family="JetBrains Mono" font-size="9" fill="#ff8c42" text-anchor="middle">RNN Cell</text>
+              <text x="375" y="96" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">t = 3</text>
+              <text x="375" y="108" font-family="JetBrains Mono" font-size="8" fill="#94a3b8" text-anchor="middle">tanh</text>
+            </g>
+            <g id="rnn-cell-4">
+              <rect x="480" y="60" width="90" height="60" rx="6" fill="#040608" stroke="#ff8c42" stroke-width="1.5"/>
+              <text x="525" y="82" font-family="JetBrains Mono" font-size="9" fill="#ff8c42" text-anchor="middle">RNN Cell</text>
+              <text x="525" y="96" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">t = 4</text>
+              <text x="525" y="108" font-family="JetBrains Mono" font-size="8" fill="#94a3b8" text-anchor="middle">tanh</text>
+            </g>
+            <!-- Hidden state arrows (top) -->
+            <line x1="120" y1="75" x2="178" y2="75" stroke="#ff8c42" stroke-width="1.5" marker-end="url(#a3)"/>
+            <line x1="270" y1="75" x2="328" y2="75" stroke="#ff8c42" stroke-width="1.5" marker-end="url(#a3)"/>
+            <line x1="420" y1="75" x2="478" y2="75" stroke="#ff8c42" stroke-width="1.5" marker-end="url(#a3)"/>
+            <text x="149" y="68" font-family="JetBrains Mono" font-size="8" fill="#ff8c42" text-anchor="middle">h₁</text>
+            <text x="299" y="68" font-family="JetBrains Mono" font-size="8" fill="#ff8c42" text-anchor="middle">h₂</text>
+            <text x="449" y="68" font-family="JetBrains Mono" font-size="8" fill="#ff8c42" text-anchor="middle">h₃</text>
+            <!-- Input arrows (bottom) -->
+            <line x1="75" y1="155" x2="75" y2="122" stroke="#525a6e" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="225" y1="155" x2="225" y2="122" stroke="#525a6e" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="375" y1="155" x2="375" y2="122" stroke="#525a6e" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="525" y1="155" x2="525" y2="122" stroke="#525a6e" stroke-width="1.5" marker-end="url(#a2)"/>
+            <text x="75" y="168" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle">"I"</text>
+            <text x="225" y="168" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle">"love"</text>
+            <text x="375" y="168" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle">"Paris"</text>
+            <text x="525" y="168" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle">"!"</text>
+            <!-- Output arrows (top) -->
+            <line x1="525" y1="58" x2="525" y2="30" stroke="#00ff88" stroke-width="1.5" marker-end="url(#a2)"/>
+            <text x="525" y="22" font-family="JetBrains Mono" font-size="9" fill="#00ff88" text-anchor="middle">output</text>
+            <!-- Initial h0 -->
+            <text x="10" y="79" font-family="JetBrains Mono" font-size="9" fill="#525a6e">h₀=0</text>
+          </svg>
+          <div class="anim-caption">RNN unrolled: same cell reused at each time step. Hidden state h carries memory forward.</div>
+        </div>
+
+        <h3>LSTM — The Full Gate Architecture</h3>
+        <div class="diagram">
+<span class="d-p">LSTM CELL — at each time step t:</span>
+<span class="d-p">──────────────────────────────────────────────────────────────────────────</span>
+
+  INPUTS: x_t (current word), h_{t-1} (prev hidden state), C_{t-1} (cell state)
+
+  <span class="d-r">FORGET GATE</span>  — "What old memories should I delete?"
+  f_t = σ(W_f · [h_{t-1}, x_t] + b_f)     ← outputs 0 (forget) to 1 (keep)
+
+  <span class="d-g">INPUT GATE</span>   — "What new information should I write to memory?"
+  i_t = σ(W_i · [h_{t-1}, x_t] + b_i)     ← how much to write
+  g_t = tanh(W_g · [h_{t-1}, x_t] + b_g)  ← what to write (candidate)
+
+  <span class="d-y">CELL STATE UPDATE</span>  — "Erase old memories, add new ones"
+  C_t = f_t ⊙ C_{t-1}  +  i_t ⊙ g_t
+         ↑                  ↑
+     (old × forget)    (new × input)     ← ⊙ means element-wise multiply
+
+  <span class="d-b">OUTPUT GATE</span>  — "What should I expose from my memory?"
+  o_t = σ(W_o · [h_{t-1}, x_t] + b_o)
+  h_t = o_t ⊙ tanh(C_t)                  ← this is also the step output
+
+  <span class="d-c">KEY INSIGHT:</span> C_t is the "conveyor belt" — gradients flow back through it
+  with minimal decay, solving the vanishing gradient problem!
+        </div>
+
+        <!-- LSTM Visual -->
+        <div class="anim-wrap">
+          <svg width="560" height="240" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="a4" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#525a6e"/></marker>
+              <marker id="a5" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#b06fff"/></marker>
+            </defs>
+            <!-- Cell boundary -->
+            <rect x="60" y="30" width="440" height="180" rx="8" fill="#040608" stroke="#b06fff" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="280" y="22" font-family="JetBrains Mono" font-size="9" fill="#b06fff" text-anchor="middle">LSTM CELL</text>
+            <!-- Cell state line (top highway) -->
+            <line x1="20" y1="60" x2="540" y2="60" stroke="#b06fff" stroke-width="2.5"/>
+            <text x="20" y="53" font-family="JetBrains Mono" font-size="9" fill="#b06fff">C_{t-1}</text>
+            <text x="510" y="53" font-family="JetBrains Mono" font-size="9" fill="#b06fff">C_t</text>
+            <!-- Forget gate -->
+            <circle cx="140" cy="60" r="18" fill="#040608" stroke="#ff4f6b" stroke-width="2"/>
+            <text x="140" y="64" font-family="JetBrains Mono" font-size="11" fill="#ff4f6b" text-anchor="middle">×</text>
+            <text x="140" y="100" font-family="JetBrains Mono" font-size="8" fill="#ff4f6b" text-anchor="middle">FORGET</text>
+            <text x="140" y="112" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">f_t</text>
+            <!-- Input gate -->
+            <circle cx="260" cy="60" r="18" fill="#040608" stroke="#00ff88" stroke-width="2"/>
+            <text x="260" y="64" font-family="JetBrains Mono" font-size="11" fill="#00ff88" text-anchor="middle">+</text>
+            <text x="260" y="100" font-family="JetBrains Mono" font-size="8" fill="#00ff88" text-anchor="middle">INPUT</text>
+            <text x="260" y="112" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">i_t ⊙ g_t</text>
+            <!-- Output gate -->
+            <circle cx="400" cy="60" r="18" fill="#040608" stroke="#4d9fff" stroke-width="2"/>
+            <text x="400" y="64" font-family="JetBrains Mono" font-size="11" fill="#4d9fff" text-anchor="middle">×</text>
+            <text x="400" y="100" font-family="JetBrains Mono" font-size="8" fill="#4d9fff" text-anchor="middle">OUTPUT</text>
+            <text x="400" y="112" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">o_t</text>
+            <!-- Sigmoid boxes -->
+            <rect x="115" y="135" width="50" height="26" rx="4" fill="#040608" stroke="#ff4f6b" stroke-width="1"/>
+            <text x="140" y="152" font-family="JetBrains Mono" font-size="9" fill="#ff4f6b" text-anchor="middle">σ (forget)</text>
+            <rect x="235" y="135" width="50" height="26" rx="4" fill="#040608" stroke="#00ff88" stroke-width="1"/>
+            <text x="260" y="152" font-family="JetBrains Mono" font-size="9" fill="#00ff88" text-anchor="middle">σ + tanh</text>
+            <rect x="375" y="135" width="50" height="26" rx="4" fill="#040608" stroke="#4d9fff" stroke-width="1"/>
+            <text x="400" y="152" font-family="JetBrains Mono" font-size="9" fill="#4d9fff" text-anchor="middle">σ (output)</text>
+            <!-- Input lines -->
+            <line x1="140" y1="161" x2="140" y2="78" stroke="#ff4f6b" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#a4)"/>
+            <line x1="260" y1="161" x2="260" y2="78" stroke="#00ff88" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#a4)"/>
+            <line x1="400" y1="161" x2="400" y2="78" stroke="#4d9fff" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#a4)"/>
+            <!-- h_t-1 and x_t inputs -->
+            <text x="280" y="205" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle">[h_{t-1}, x_t] fed to all gates</text>
+            <!-- h_t output -->
+            <line x1="418" y1="60" x2="490" y2="60" stroke="#b06fff" stroke-width="2"/>
+            <line x1="490" y1="60" x2="490" y2="175" stroke="#b06fff" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="510" y="180" font-family="JetBrains Mono" font-size="9" fill="#4d9fff">h_t</text>
+            <!-- tanh box -->
+            <rect x="450" y="130" width="50" height="22" rx="4" fill="#040608" stroke="#b06fff" stroke-width="1"/>
+            <text x="475" y="145" font-family="JetBrains Mono" font-size="9" fill="#b06fff" text-anchor="middle">tanh</text>
+          </svg>
+          <div class="anim-caption">LSTM: Cell state C_t (top line) is the memory highway. Three gates control information flow.</div>
+        </div>
+
+        <h3>GRU — Simpler but Powerful</h3>
+        <div class="diagram">
+<span class="d-c">GRU CELL — only 2 gates, no separate cell state</span>
+<span class="d-c">──────────────────────────────────────────────────────────────────────────</span>
+
+  INPUTS: x_t (current input), h_{t-1} (previous hidden state only)
+
+  <span class="d-r">RESET GATE</span>  — "How much of the past to forget when computing new candidate?"
+  r_t = σ(W_r · [h_{t-1}, x_t])    ← 0=ignore past, 1=use full past
+
+  <span class="d-g">UPDATE GATE</span> — "How much of old state to keep vs. replace?"
+  z_t = σ(W_z · [h_{t-1}, x_t])    ← 0=full update, 1=keep everything
+
+  <span class="d-y">CANDIDATE STATE</span>
+  h̃_t = tanh(W_h · [r_t ⊙ h_{t-1}, x_t])   ← what new hidden state would be
+
+  <span class="d-c">FINAL HIDDEN STATE</span> — weighted blend of old and new
+  h_t = (1 - z_t) ⊙ h̃_t   +   z_t ⊙ h_{t-1}
+         ↑                        ↑
+    (new candidate × update)   (old state × keep)
+
+  <span class="d-g">Fewer params than LSTM. No cell state. Often as good or better in practice.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m4-s3">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-p">§ 03</span>
+        <span class="sec-title">Mathematical Logic — Hidden States &amp; Gating</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="math-box">
+          <div class="math-eq">RNN:  h_t = tanh(W_h · h_{t-1} + W_x · x_t + b)</div>
+          <div class="math-note">New hidden state = function of (previous hidden state + current input). That's it. Simple but forgets old context fast.</div>
+        </div>
+        <div class="math-box">
+          <div class="math-eq">LSTM: C_t = f_t ⊙ C_{t-1} + i_t ⊙ g_t</div>
+          <div class="math-note">Cell state update: old memories × forget + new candidates × input. The ⊙ means element-wise multiply. This is how LSTM controls what it remembers over long distances.</div>
+        </div>
+        <div class="math-box">
+          <div class="math-eq">GRU:  h_t = (1-z_t) ⊙ h̃_t + z_t ⊙ h_{t-1}</div>
+          <div class="math-note">When z≈1: keep old state (remember). When z≈0: replace with new (update). The z gate decides the blend — no separate cell state needed.</div>
+        </div>
+        <h3>Parameter Count Comparison</h3>
+        <table class="dtable">
+          <thead><tr><th>Model</th><th>Parameters (hidden_size=256, input=100)</th><th>Relative Cost</th></tr></thead>
+          <tbody>
+            <tr><td><strong>RNN</strong></td><td>1 gate: (100+256+1)×256 ≈ 91K</td><td>1×</td></tr>
+            <tr><td><strong>GRU</strong></td><td>2 gates: × 3 ≈ 270K</td><td>3×</td></tr>
+            <tr><td><strong>LSTM</strong></td><td>4 gates: × 4 ≈ 362K</td><td>4×</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m4-s4">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-r">§ 04</span>
+        <span class="sec-title">Troubleshooting — RNN/LSTM/GRU Problems</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <table class="dtable">
+          <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong class="hl-r">Forgets long context</strong></td><td>Using vanilla RNN</td><td>Switch to LSTM or GRU</td></tr>
+            <tr><td><strong class="hl-r">Slow training</strong></td><td>Sequential nature (can't parallelize)</td><td>Consider Transformer architecture instead</td></tr>
+            <tr><td><strong class="hl-r">Exploding gradients through time</strong></td><td>Long sequences multiply gradients</td><td><code>clip_grad_norm_(params, 1.0)</code></td></tr>
+            <tr><td><strong class="hl-r">Overfitting on text</strong></td><td>Small dataset, large hidden size</td><td>Dropout between LSTM layers, reduce hidden_size</td></tr>
+            <tr><td><strong class="hl-r">Shape mismatch error</strong></td><td>PyTorch LSTM output is (output, (h_n, c_n))</td><td>Unpack: <code>out, (h, c) = lstm(x)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="callout cl-ok"><span class="cl-label">✅ bidirectional tip</span>For tasks where you can see the whole sequence at once (e.g., sentiment analysis), use <code>nn.LSTM(bidirectional=True)</code>. This reads the sequence forwards AND backwards, giving the model full context at every position.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m4-s5">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-y">§ 05</span>
+        <span class="sec-title">Code Blueprint — RNN, LSTM and GRU Side by Side</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── RNN / LSTM / GRU — DROP-IN COMPARISON ───────────────────────────────</span>
+<span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="cls">SequenceClassifier</span>(nn.Module):
+    <span class="str">"""
+    Classifies sequences (e.g., sentiment: positive/negative).
+    arch: 'rnn' | 'lstm' | 'gru'  — swap with one word!
+    """</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, vocab_size, embed_dim, hidden_size, num_classes,
+                 arch=<span class="str">'lstm'</span>, num_layers=<span class="num">2</span>, dropout=<span class="num">0.3</span>):
+        super().<span class="fn">__init__</span>()
+        self.arch = arch
+
+        <span class="cm"># Word embedding: turns word indices into dense vectors</span>
+        self.embedding = nn.<span class="fn">Embedding</span>(vocab_size, embed_dim, padding_idx=<span class="num">0</span>)
+
+        <span class="cm"># Pick architecture — all have same API!</span>
+        rnn_cls = {<span class="str">'rnn'</span>: nn.RNN, <span class="str">'lstm'</span>: nn.LSTM, <span class="str">'gru'</span>: nn.GRU}[arch]
+        self.rnn = <span class="fn">rnn_cls</span>(
+            input_size=embed_dim,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            dropout=dropout <span class="kw">if</span> num_layers > <span class="num">1</span> <span class="kw">else</span> <span class="num">0</span>,
+            batch_first=True,   <span class="cm"># input shape: [batch, seq_len, features]</span>
+            bidirectional=True  <span class="cm"># read forward AND backward</span>
+        )
+        <span class="cm"># ×2 because bidirectional</span>
+        self.classifier = nn.<span class="fn">Linear</span>(hidden_size * <span class="num">2</span>, num_classes)
+        self.dropout = nn.<span class="fn">Dropout</span>(dropout)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="cm"># x shape: [batch, seq_len] — word indices</span>
+        embedded = self.<span class="fn">dropout</span>(self.<span class="fn">embedding</span>(x))
+        <span class="cm"># embedded: [batch, seq_len, embed_dim]</span>
+
+        <span class="kw">if</span> self.arch == <span class="str">'lstm'</span>:
+            output, (h_n, c_n) = self.<span class="fn">rnn</span>(embedded)
+            <span class="cm"># h_n: [num_layers×2, batch, hidden]</span>
+        <span class="kw">else</span>:   <span class="cm"># rnn or gru</span>
+            output, h_n = self.<span class="fn">rnn</span>(embedded)
+
+        <span class="cm"># Take last layer's hidden state (both directions)</span>
+        h_last = torch.<span class="fn">cat</span>([h_n[-<span class="num">2</span>], h_n[-<span class="num">1</span>]], dim=<span class="num">1</span>)
+        <span class="cm"># h_last: [batch, hidden×2]</span>
+
+        logits = self.<span class="fn">classifier</span>(self.<span class="fn">dropout</span>(h_last))
+        <span class="kw">return</span> logits   <span class="cm"># [batch, num_classes]</span>
+
+<span class="cm"># ── TEST ALL THREE ────────────────────────────────────────────────────────</span>
+<span class="kw">for</span> arch <span class="kw">in</span> [<span class="str">'rnn'</span>, <span class="str">'gru'</span>, <span class="str">'lstm'</span>]:
+    model = <span class="fn">SequenceClassifier</span>(
+        vocab_size=<span class="num">10000</span>, embed_dim=<span class="num">128</span>, hidden_size=<span class="num">256</span>,
+        num_classes=<span class="num">2</span>, arch=arch
+    )
+    x = torch.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10000</span>, (<span class="num">32</span>, <span class="num">50</span>))  <span class="cm"># 32 sequences, 50 words each</span>
+    out = <span class="fn">model</span>(x)
+    params = <span class="fn">sum</span>(p.<span class="fn">numel</span>() <span class="kw">for</span> p <span class="kw">in</span> model.<span class="fn">parameters</span>())
+    <span class="fn">print</span>(<span class="str">f"{arch.upper():4s} | output: {out.shape} | params: {params:,}"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m4-quiz">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)">QUIZ</span>
+        <span class="sec-title">Module 4 Revision Quiz — 15 Questions</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body open">
+        <div class="quiz-wrap" id="quiz-m4"></div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar">
+      <div class="nm-tag">// module 04 complete</div>
+      <h3>Now — how do we translate between sequences?</h3>
+      <p>Module 5: Encoder-Decoder, Context Vectors, and the revolutionary Attention mechanism that powers modern AI.</p>
+      <button class="btn-next" onclick="gotoModule(5)">→ Go to Module 5: Seq-to-Seq &amp; Attention</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 5 — SEQ-TO-SEQ & ATTENTION
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel" id="mod5">
+  <div class="mod-hero">
+    <div class="mod-eyebrow">// MODULE 05 · ADVANCED ARCHITECTURES</div>
+    <div class="mod-title">Sequence-to-Sequence<br><span class="accent">(Encoder · Decoder · Attention)</span></div>
+    <div class="mod-desc">The architecture behind Google Translate, ChatGPT, and every modern language model. Learn how an Encoder compresses meaning into a vector, how a Decoder generates output, and how Attention lets the model look back at everything at once.</div>
+    <div class="tag-row">
+      <span class="tag tag-b">Encoder</span><span class="tag tag-p">Decoder</span>
+      <span class="tag tag-g">Context Vector</span><span class="tag tag-o">Attention</span>
+      <span class="tag tag-r">Bottleneck Problem</span><span class="tag tag-y">Alignment</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <div class="sec-card" id="m5-s1">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-g">§ 01</span>
+        <span class="sec-title">Intuition — The Translator &amp; The Bottleneck</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>The Translation Problem</h3>
+        <p>To translate "I love Paris" into French, an ANN or simple RNN can't work because <strong>input and output are different lengths</strong>. "I love Paris" (3 words) → "J'adore Paris" (2 words). We need an architecture that can handle variable-length inputs and variable-length outputs.</p>
+
+        <h3>The Librarian Analogy</h3>
+        <p>Imagine a librarian who reads an entire book and writes a detailed <strong>single-page summary</strong> (the context vector). A second librarian then reads only this summary and writes the translation. This works — but the longer the original book, the more information gets compressed into that single page and lost.</p>
+        <p>This bottleneck is the <strong>fundamental problem of Seq2Seq</strong>: the entire input must be crammed into one fixed-size vector.</p>
+
+        <h3>Attention: The Better Solution</h3>
+        <p>Now imagine the second librarian can <strong>look back at ANY page of the original book</strong> at any time while translating. When writing "adore," they look back at the page about "love." When writing "Paris," they check the Paris chapter. This selective focusing is <strong>Attention</strong>.</p>
+        <div class="callout cl-ok"><span class="cl-label">✅ why this matters</span>Attention is the mechanism that powers BERT, GPT, and all modern Transformers. It replaced the bottleneck with a direct "look anywhere in the input" mechanism. Understanding attention = understanding modern AI.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m5-s2">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-b">§ 02</span>
+        <span class="sec-title">Visual Mechanics — Encoder, Decoder, Attention Flow</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>Encoder-Decoder Architecture</h3>
+        <div class="diagram">
+<span class="d-b">ENCODER — reads the input, builds understanding</span>
+<span class="d-b">──────────────────────────────────────────────────────────────────────────</span>
+
+  "I"    → LSTM → h₁  (hidden state after 1st word)
+  "love" → LSTM → h₂  (hidden state after 2nd word — knows "I love")
+  "Paris"→ LSTM → h₃  (final hidden state — knows full sentence)
+                   ↓
+              context vector c = h₃
+              (the "summary" of the entire input sequence)
+
+<span class="d-r">DECODER — generates output one token at a time</span>
+<span class="d-r">──────────────────────────────────────────────────────────────────────────</span>
+
+  Input: [c = h₃, &lt;START&gt; token]
+  Step 1: LSTM(c, &lt;START&gt;) → "J'"    + new hidden state s₁
+  Step 2: LSTM(c, s₁, "J'") → "adore" + new hidden state s₂
+  Step 3: LSTM(c, s₂, "adore") → "Paris" + s₃
+  Step 4: LSTM(c, s₃, "Paris") → &lt;END&gt;   ← stop generating
+
+<span class="d-r">PROBLEM: long inputs → c is too compressed, early words are forgotten!</span>
+        </div>
+
+        <h3>Attention Mechanism — Fixing the Bottleneck</h3>
+        <!-- Attention SVG -->
+        <div class="anim-wrap">
+          <svg width="580" height="260" viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Encoder hidden states -->
+            <rect x="40" y="50" width="60" height="40" rx="5" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <text x="70" y="66" font-family="JetBrains Mono" font-size="8" fill="#4d9fff" text-anchor="middle">h₁</text>
+            <text x="70" y="78" font-family="JetBrains Mono" font-size="7" fill="#525a6e" text-anchor="middle">"I"</text>
+            <rect x="130" y="50" width="60" height="40" rx="5" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <text x="160" y="66" font-family="JetBrains Mono" font-size="8" fill="#4d9fff" text-anchor="middle">h₂</text>
+            <text x="160" y="78" font-family="JetBrains Mono" font-size="7" fill="#525a6e" text-anchor="middle">"love"</text>
+            <rect x="220" y="50" width="60" height="40" rx="5" fill="#040608" stroke="#4d9fff" stroke-width="1.5"/>
+            <text x="250" y="66" font-family="JetBrains Mono" font-size="8" fill="#4d9fff" text-anchor="middle">h₃</text>
+            <text x="250" y="78" font-family="JetBrains Mono" font-size="7" fill="#525a6e" text-anchor="middle">"Paris"</text>
+            <text x="160" y="30" font-family="JetBrains Mono" font-size="9" fill="#525a6e" text-anchor="middle">ENCODER HIDDEN STATES</text>
+            <!-- Attention scores -->
+            <text x="160" y="118" font-family="JetBrains Mono" font-size="9" fill="#ffd166" text-anchor="middle">Attention Scores (for "adore" step)</text>
+            <rect x="40" y="122" width="60" height="26" rx="4" fill="#040608" stroke="#ffd166" stroke-width="1.5"/>
+            <text x="70" y="139" font-family="JetBrains Mono" font-size="10" fill="#ffd166" text-anchor="middle">0.05</text>
+            <rect x="130" y="122" width="60" height="26" rx="4" fill="#040608" stroke="#ffd166" stroke-width="3"/>
+            <text x="160" y="139" font-family="JetBrains Mono" font-size="10" fill="#ffd166" text-anchor="middle">0.90</text>
+            <rect x="220" y="122" width="60" height="26" rx="4" fill="#040608" stroke="#ffd166" stroke-width="1.5"/>
+            <text x="250" y="139" font-family="JetBrains Mono" font-size="10" fill="#ffd166" text-anchor="middle">0.05</text>
+            <!-- Context vector -->
+            <text x="160" y="172" font-family="JetBrains Mono" font-size="9" fill="#525a6e" text-anchor="middle">↓ weighted sum</text>
+            <rect x="100" y="178" width="120" height="32" rx="5" fill="#040608" stroke="#00ff88" stroke-width="2"/>
+            <text x="160" y="194" font-family="JetBrains Mono" font-size="9" fill="#00ff88" text-anchor="middle">Context = 0.9×h₂</text>
+            <text x="160" y="205" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">focused on "love" ✓</text>
+            <!-- Decoder -->
+            <rect x="360" y="100" width="160" height="80" rx="6" fill="#040608" stroke="#b06fff" stroke-width="1.5"/>
+            <text x="440" y="120" font-family="JetBrains Mono" font-size="9" fill="#b06fff" text-anchor="middle">DECODER</text>
+            <text x="440" y="135" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">s_prev + context</text>
+            <text x="440" y="150" font-family="JetBrains Mono" font-size="8" fill="#525a6e" text-anchor="middle">→ output token</text>
+            <text x="440" y="168" font-family="JetBrains Mono" font-size="10" fill="#00ff88" text-anchor="middle">"adore" ✓</text>
+            <!-- Arrow from context to decoder -->
+            <line x1="222" y1="194" x2="358" y2="150" stroke="#00ff88" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#a2)"/>
+            <!-- Lines from h's to attention -->
+            <line x1="70" y1="90" x2="70" y2="120" stroke="#4d9fff" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="160" y1="90" x2="160" y2="120" stroke="#4d9fff" stroke-width="1.5"/>
+            <line x1="250" y1="90" x2="250" y2="120" stroke="#4d9fff" stroke-width="1" stroke-dasharray="3,2"/>
+          </svg>
+          <div class="anim-caption">Attention: decoder "asks" each encoder state how relevant it is. High score = look here more. Context = weighted sum of all encoder states.</div>
+        </div>
+
+        <h3>Attention Score Calculation</h3>
+        <div class="diagram">
+<span class="d-g">For each decoder step, we compute a score between decoder state s and each encoder state hᵢ:</span>
+
+  Method 1 (Dot Product):     score(s, hᵢ) = s · hᵢ
+  Method 2 (Additive/Bahdanau): score(s, hᵢ) = vᵀ · tanh(W₁s + W₂hᵢ)
+  Method 3 (Scaled Dot-Product, used in Transformers):
+            score(Q, K) = (Q · Kᵀ) / √d_k
+
+<span class="d-y">Then: softmax over all scores → attention weights α₁, α₂, ... (sum to 1)</span>
+<span class="d-y">Context vector: c = α₁h₁ + α₂h₂ + α₃h₃ + ...</span>
+<span class="d-g">Result: decoder can selectively focus on ANY part of the input!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m5-s3">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-p">§ 03</span>
+        <span class="sec-title">Mathematical Logic — Attention &amp; Scaled Dot-Product</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="math-box">
+          <div class="math-eq">Attention(Q, K, V) = softmax(QKᵀ / √d_k) · V</div>
+          <div class="math-note"><strong>Q</strong> (Query) = "What am I looking for?" (decoder state) <br><strong>K</strong> (Key) = "What do I contain?" (encoder states) <br><strong>V</strong> (Value) = "What to retrieve?" (encoder states) <br><strong>√d_k</strong> = scaling to prevent very large dot products that kill softmax gradients<br><br>This is exactly what powers the Transformer, BERT, and GPT.</div>
+        </div>
+        <div class="callout cl-info"><span class="cl-label">💡 from seq2seq to transformers</span>Once you have Attention, you can ask: "Why do we need the RNN at all?" The Transformer (2017) removed the RNN entirely and made EVERYTHING attention. "Attention is All You Need" — the most influential ML paper of the decade. You now understand its foundation.</div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m5-s4">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-r">§ 04</span>
+        <span class="sec-title">Troubleshooting — Seq2Seq Production Problems</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <table class="dtable">
+          <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong class="hl-r">Repetitive output</strong></td><td>Decoder stuck in local loop</td><td>Beam search (keep top-k candidates), temperature sampling</td></tr>
+            <tr><td><strong class="hl-r">Short outputs</strong></td><td>Model learned to predict &lt;END&gt; too early</td><td>Length penalty in beam search, train on longer examples</td></tr>
+            <tr><td><strong class="hl-r">Context vector bottleneck</strong></td><td>Without attention, long sequences lose early context</td><td>Always use attention for sequences &gt; 20 tokens</td></tr>
+            <tr><td><strong class="hl-r">Exposure bias</strong></td><td>Train uses true tokens but inference uses predicted ones</td><td>Scheduled sampling (gradually use predicted tokens in training)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m5-s5">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label sl-y">§ 05</span>
+        <span class="sec-title">Code Blueprint — Seq2Seq with Attention</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── ATTENTION MECHANISM ──────────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cls">Attention</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, hidden_size):
+        super().<span class="fn">__init__</span>()
+        <span class="cm"># Bahdanau additive attention</span>
+        self.W1 = nn.<span class="fn">Linear</span>(hidden_size, hidden_size)  <span class="cm"># for decoder state</span>
+        self.W2 = nn.<span class="fn">Linear</span>(hidden_size, hidden_size)  <span class="cm"># for encoder states</span>
+        self.v  = nn.<span class="fn">Linear</span>(hidden_size, <span class="num">1</span>)            <span class="cm"># score projection</span>
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, decoder_state, encoder_outputs):
+        <span class="cm"># decoder_state:   [batch, hidden]</span>
+        <span class="cm"># encoder_outputs: [batch, seq_len, hidden]</span>
+        d = self.<span class="fn">W1</span>(decoder_state).<span class="fn">unsqueeze</span>(<span class="num">1</span>)  <span class="cm"># [batch, 1, hidden]</span>
+        e = self.<span class="fn">W2</span>(encoder_outputs)              <span class="cm"># [batch, seq_len, hidden]</span>
+        scores = self.<span class="fn">v</span>(torch.<span class="fn">tanh</span>(d + e)).<span class="fn">squeeze</span>(-<span class="num">1</span>)  <span class="cm"># [batch, seq_len]</span>
+        weights = torch.nn.functional.<span class="fn">softmax</span>(scores, dim=-<span class="num">1</span>)  <span class="cm"># sum to 1</span>
+        context = (weights.<span class="fn">unsqueeze</span>(-<span class="num">1</span>) * encoder_outputs).<span class="fn">sum</span>(dim=<span class="num">1</span>)
+        <span class="kw">return</span> context, weights  <span class="cm"># context: [batch, hidden]</span>
+
+<span class="cm"># ── DECODER WITH ATTENTION ───────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cls">AttentionDecoder</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, vocab_size, embed_dim, hidden_size):
+        super().<span class="fn">__init__</span>()
+        self.embedding = nn.<span class="fn">Embedding</span>(vocab_size, embed_dim)
+        self.attention = <span class="fn">Attention</span>(hidden_size)
+        <span class="cm"># Input = embedding + context vector concatenated</span>
+        self.lstm = nn.<span class="fn">LSTMCell</span>(embed_dim + hidden_size, hidden_size)
+        self.fc   = nn.<span class="fn">Linear</span>(hidden_size, vocab_size)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, token, h, c, encoder_outputs):
+        emb = self.<span class="fn">embedding</span>(token)                         <span class="cm"># [B, embed]</span>
+        context, attn_w = self.<span class="fn">attention</span>(h, encoder_outputs) <span class="cm"># [B, hidden]</span>
+        rnn_in = torch.<span class="fn">cat</span>([emb, context], dim=<span class="num">1</span>)            <span class="cm"># [B, E+H]</span>
+        h_new, c_new = self.<span class="fn">lstm</span>(rnn_in, (h, c))
+        logit = self.<span class="fn">fc</span>(h_new)                               <span class="cm"># [B, vocab]</span>
+        <span class="kw">return</span> logit, h_new, c_new, attn_w</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="m5-quiz">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.3)">QUIZ</span>
+        <span class="sec-title">Module 5 Revision Quiz — 15 Questions</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body open">
+        <div class="quiz-wrap" id="quiz-m5"></div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar">
+      <div class="nm-tag">// module 05 complete — all 5 modules done!</div>
+      <h3>🎉 You've covered the entire deep learning stack!</h3>
+      <p>Now put it all together in a real project. The Capstone Guide walks you through building an Image Classifier from scratch — end to end.</p>
+      <button class="btn-next" onclick="gotoModule(6)">→ Go to Capstone Project Guide</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODULE 6 — CAPSTONE PROJECT GUIDE
+══════════════════════════════════════════════════════════════ -->
+<div class="module-panel" id="mod6">
+  <div class="mod-hero" style="background:linear-gradient(135deg,rgba(255,209,102,.04) 0%,transparent 60%)">
+    <div class="mod-eyebrow">// CAPSTONE PROJECT</div>
+    <div class="mod-title">Build a Real Image Classifier<br><span style="color:var(--yellow)">End-to-End Project Guide</span></div>
+    <div class="mod-desc">Apply everything from all 5 modules to build a production-quality image classifier. We'll classify 10 categories of images using a CNN with transfer learning, data augmentation, full training loop, and model evaluation.</div>
+    <div class="tag-row">
+      <span class="tag tag-y">CIFAR-10 Dataset</span>
+      <span class="tag tag-b">CNN + Transfer Learning</span>
+      <span class="tag tag-g">Data Augmentation</span>
+      <span class="tag tag-p">Full Pipeline</span>
+    </div>
+  </div>
+  <div class="mod-content">
+
+    <div class="sec-card">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.06)">STEP 1</span>
+        <span class="sec-title">Project Setup &amp; Data Pipeline</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <h3>What We're Building</h3>
+        <p>A CNN that classifies images into 10 categories: airplane, car, bird, cat, deer, dog, frog, horse, ship, truck. Using the CIFAR-10 dataset (60,000 32×32 color images).</p>
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch — step 1: data</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> torch, torchvision
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">from</span> torchvision <span class="kw">import</span> transforms, datasets
+<span class="kw">from</span> torch.utils.data <span class="kw">import</span> DataLoader
+
+<span class="cm"># ── DATA AUGMENTATION (training only!) ───────────────────────────────</span>
+train_tfm = transforms.<span class="fn">Compose</span>([
+    transforms.<span class="fn">RandomHorizontalFlip</span>(),        <span class="cm"># mirror image randomly</span>
+    transforms.<span class="fn">RandomCrop</span>(<span class="num">32</span>, padding=<span class="num">4</span>),      <span class="cm"># shift image randomly</span>
+    transforms.<span class="fn">ColorJitter</span>(brightness=<span class="num">0.2</span>),    <span class="cm"># vary brightness</span>
+    transforms.<span class="fn">ToTensor</span>(),
+    transforms.<span class="fn">Normalize</span>(                      <span class="cm"># normalize to mean=0, std=1</span>
+        mean=[<span class="num">0.4914</span>, <span class="num">0.4822</span>, <span class="num">0.4465</span>],         <span class="cm"># CIFAR-10 channel means</span>
+        std=[<span class="num">0.2023</span>, <span class="num">0.1994</span>, <span class="num">0.2010</span>])
+])
+val_tfm = transforms.<span class="fn">Compose</span>([               <span class="cm"># val: NO augmentation!</span>
+    transforms.<span class="fn">ToTensor</span>(),
+    transforms.<span class="fn">Normalize</span>([<span class="num">0.4914</span>,<span class="num">0.4822</span>,<span class="num">0.4465</span>],[<span class="num">0.2023</span>,<span class="num">0.1994</span>,<span class="num">0.2010</span>])
+])
+
+train_ds = datasets.<span class="fn">CIFAR10</span>(root=<span class="str">'./data'</span>, train=True,  download=True, transform=train_tfm)
+val_ds   = datasets.<span class="fn">CIFAR10</span>(root=<span class="str">'./data'</span>, train=False, download=True, transform=val_tfm)
+
+train_loader = <span class="fn">DataLoader</span>(train_ds, batch_size=<span class="num">128</span>, shuffle=True,  num_workers=<span class="num">2</span>)
+val_loader   = <span class="fn">DataLoader</span>(val_ds,   batch_size=<span class="num">256</span>, shuffle=False, num_workers=<span class="num">2</span>)
+
+CLASSES = [<span class="str">'airplane'</span>,<span class="str">'automobile'</span>,<span class="str">'bird'</span>,<span class="str">'cat'</span>,<span class="str">'deer'</span>,
+           <span class="str">'dog'</span>,<span class="str">'frog'</span>,<span class="str">'horse'</span>,<span class="str">'ship'</span>,<span class="str">'truck'</span>]</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.06)">STEP 2</span>
+        <span class="sec-title">Model Architecture — ResNet with Transfer Learning</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch — step 2: model</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> torchvision.models <span class="kw">import</span> resnet18, ResNet18_Weights
+
+<span class="cm"># ── TRANSFER LEARNING: start from ImageNet-pretrained weights ────────</span>
+model = <span class="fn">resnet18</span>(weights=ResNet18_Weights.IMAGENET1K_V1)
+
+<span class="cm"># FREEZE all layers (we don't want to destroy pretrained features)</span>
+<span class="kw">for</span> param <span class="kw">in</span> model.<span class="fn">parameters</span>():
+    param.requires_grad = False
+
+<span class="cm"># UNFREEZE only the last 2 blocks + final layer (fine-tune these)</span>
+<span class="kw">for</span> param <span class="kw">in</span> model.layer4.<span class="fn">parameters</span>():
+    param.requires_grad = True
+
+<span class="cm"># REPLACE the final classifier for 10 classes (was 1000 for ImageNet)</span>
+model.fc = nn.<span class="fn">Sequential</span>(
+    nn.<span class="fn">Dropout</span>(<span class="num">0.4</span>),
+    nn.<span class="fn">Linear</span>(model.fc.in_features, <span class="num">256</span>),
+    nn.<span class="fn">ReLU</span>(),
+    nn.<span class="fn">Linear</span>(<span class="num">256</span>, <span class="num">10</span>)
+)
+
+device = torch.device(<span class="str">'cuda'</span> <span class="kw">if</span> torch.cuda.<span class="fn">is_available</span>() <span class="kw">else</span> <span class="str">'cpu'</span>)
+model = model.<span class="fn">to</span>(device)
+
+trainable = <span class="fn">sum</span>(p.<span class="fn">numel</span>() <span class="kw">for</span> p <span class="kw">in</span> model.<span class="fn">parameters</span>() <span class="kw">if</span> p.requires_grad)
+<span class="fn">print</span>(<span class="str">f"Trainable params: {trainable:,}"</span>)  <span class="cm"># ~2.7M (not 11M total)</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card">
+      <div class="sec-head" onclick="toggleSec(this)">
+        <span class="sec-label" style="color:var(--yellow);border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.06)">STEP 3</span>
+        <span class="sec-title">Training, Evaluation &amp; Saving</span>
+        <span class="sec-chevron open">+</span>
+      </div>
+      <div class="sec-body prose open">
+        <div class="codeblock">
+          <div class="cb-head"><span class="cb-lang">python · pytorch — step 3: train + eval</span><button class="cb-copy" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># ── TRAINING SETUP ───────────────────────────────────────────────────</span>
+criterion = nn.<span class="fn">CrossEntropyLoss</span>()
+optimizer = torch.optim.<span class="fn">Adam</span>([
+    {<span class="str">'params'</span>: model.layer4.<span class="fn">parameters</span>(), <span class="str">'lr'</span>: <span class="num">1e-4</span>},  <span class="cm"># lower for pretrained</span>
+    {<span class="str">'params'</span>: model.fc.<span class="fn">parameters</span>(),     <span class="str">'lr'</span>: <span class="num">1e-3</span>},  <span class="cm"># higher for new layers</span>
+])
+scheduler = torch.optim.lr_scheduler.<span class="fn">OneCycleLR</span>(
+    optimizer, max_lr=[<span class="num">1e-4</span>, <span class="num">1e-3</span>],
+    steps_per_epoch=<span class="fn">len</span>(train_loader), epochs=<span class="num">20</span>
+)
+
+<span class="cm"># ── TRAIN FUNCTION ────────────────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">train_epoch</span>(model, loader):
+    model.<span class="fn">train</span>()
+    correct = total = loss_sum = <span class="num">0</span>
+    <span class="kw">for</span> imgs, labels <span class="kw">in</span> loader:
+        imgs, labels = imgs.<span class="fn">to</span>(device), labels.<span class="fn">to</span>(device)
+        optimizer.<span class="fn">zero_grad</span>()
+        logits = <span class="fn">model</span>(imgs)
+        loss = <span class="fn">criterion</span>(logits, labels)
+        loss.<span class="fn">backward</span>()
+        nn.utils.<span class="fn">clip_grad_norm_</span>(model.<span class="fn">parameters</span>(), <span class="num">1.0</span>)
+        optimizer.<span class="fn">step</span>()
+        scheduler.<span class="fn">step</span>()
+        loss_sum += loss.<span class="fn">item</span>() * imgs.<span class="fn">size</span>(<span class="num">0</span>)
+        correct += (logits.<span class="fn">argmax</span>(<span class="num">1</span>) == labels).<span class="fn">sum</span>().<span class="fn">item</span>()
+        total += imgs.<span class="fn">size</span>(<span class="num">0</span>)
+    <span class="kw">return</span> loss_sum/total, correct/total
+
+<span class="cm"># ── MAIN LOOP ─────────────────────────────────────────────────────────</span>
+best_acc = <span class="num">0</span>
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>):
+    tr_loss, tr_acc = <span class="fn">train_epoch</span>(model, train_loader)
+    val_loss, val_acc = <span class="fn">evaluate</span>(model, val_loader)   <span class="cm"># (implement like train but no backward)</span>
+    <span class="kw">if</span> val_acc > best_acc:
+        best_acc = val_acc
+        torch.<span class="fn">save</span>(model.<span class="fn">state_dict</span>(), <span class="str">'cifar10_best.pth'</span>)
+    <span class="fn">print</span>(<span class="str">f"[{epoch+1:02d}] Train {tr_acc:.3f} | Val {val_acc:.3f} {'★' if val_acc==best_acc else ''}"</span>)
+
+<span class="cm"># ── INFERENCE ON NEW IMAGE ─────────────────────────────────────────────</span>
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
+model.<span class="fn">eval</span>()
+img = val_tfm(<span class="fn">Image</span>.<span class="fn">open</span>(<span class="str">'my_image.jpg'</span>)).<span class="fn">unsqueeze</span>(<span class="num">0</span>).<span class="fn">to</span>(device)
+<span class="kw">with</span> torch.<span class="fn">no_grad</span>():
+    probs = torch.nn.functional.<span class="fn">softmax</span>(<span class="fn">model</span>(img)[<span class="num">0</span>], dim=<span class="num">0</span>)
+    pred = probs.<span class="fn">argmax</span>().<span class="fn">item</span>()
+<span class="fn">print</span>(<span class="str">f"Prediction: {CLASSES[pred]} ({probs[pred]*100:.1f}%)"</span>)</pre>
+        </div>
+        <div class="callout cl-ok"><span class="cl-label">✅ expected results</span>With 20 epochs and transfer learning from ResNet18, you should reach <strong>88-92% validation accuracy</strong> on CIFAR-10 — comparable to papers published in 2012 that required weeks of training without pretrained weights.</div>
+      </div>
+    </div>
+
+    <div class="next-mod-bar" style="background:linear-gradient(135deg,rgba(255,209,102,.06),rgba(0,255,136,.04))">
+      <div class="nm-tag" style="color:var(--yellow)">// 🎓 course complete</div>
+      <h3>You've completed the Deep Learning Masterclass!</h3>
+      <p>You now understand ANNs, CNNs, RNNs, LSTMs, GRUs, Seq2Seq, and Attention from first principles — and have production-grade code for each. Review any module anytime using the sidebar.</p>
+      <button class="btn-next" style="background:var(--yellow);color:#000" onclick="gotoModule(1)">↺ Review from Module 1</button>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+// ═══════════════════════════════════════════════════════
+// NAVIGATION — fully internal, no external links
+// ═══════════════════════════════════════════════════════
+let currentModule = 1;
+const totalModules = 6;
+
+function gotoModule(n) {
+  // Hide all panels
+  document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+  // Show target
+  document.getElementById('mod' + n).classList.add('active');
+  currentModule = n;
+  // Update nav
+  document.querySelectorAll('.nav-mod').forEach((el, i) => {
+    el.classList.remove('active', 'done');
+    if (i + 1 === n) el.classList.add('active');
+    else if (i + 1 < n) el.classList.add('done');
+  });
+  // Toggle sub-lists
+  for (let i = 1; i <= 6; i++) {
+    const sub = document.getElementById('nsub' + i);
+    if (sub) sub.classList.toggle('open', i === n);
+  }
+  // Update progress
+  const pct = Math.round((n / totalModules) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+  // Scroll to top
+  document.querySelector('.main').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════════════
+// SECTION TOGGLE
+// ═══════════════════════════════════════════════════════
+function toggleSec(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.sec-chevron');
+  const open = body.classList.toggle('open');
+  chevron.classList.toggle('open', open);
+}
+
+// ═══════════════════════════════════════════════════════
+// SCROLL TO SECTION
+// ═══════════════════════════════════════════════════════
+function scrollSec(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+// ═══════════════════════════════════════════════════════
+// COPY CODE
+// ═══════════════════════════════════════════════════════
+function copyCode(btn) {
+  const pre = btn.closest('.codeblock').querySelector('pre');
+  const text = pre.innerText;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'copied!';
+      btn.style.color = 'var(--green)';
+      setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════════════
+const ALL_QUIZZES = {
+
+  'm1': [
+    { q: "What does the 'weight' of a connection in a neural network represent?",
+      opts: ["The memory size allocated", "How important an input is to a neuron", "The number of neurons in a layer", "The activation threshold"],
+      ans: 1, exp: "Weight = importance. A high weight means this input strongly influences the neuron's output. A weight near 0 means the input is essentially ignored." },
+    { q: "What is the purpose of the bias term (b) in z = wx + b?",
+      opts: ["It speeds up computation", "It prevents overfitting", "It shifts the activation threshold, giving the neuron flexibility", "It randomly drops neurons"],
+      ans: 2, exp: "Without bias, the decision boundary must pass through the origin. Bias lets the neuron 'lean' towards firing even when all inputs are zero." },
+    { q: "Why are activation functions essential in a neural network?",
+      opts: ["They speed up forward passes", "They prevent exploding gradients", "They introduce non-linearity so the network can learn complex patterns", "They reduce the number of parameters"],
+      ans: 2, exp: "Without non-linear activations, stacking many linear layers is mathematically equivalent to ONE linear layer. Activations give depth its power." },
+    { q: "What does ReLU(z) output when z = -3?",
+      opts: ["-3", "0", "3", "0.049"],
+      ans: 1, exp: "ReLU = max(0, z). Since -3 < 0, the output is 0. Positive values pass through unchanged." },
+    { q: "What is the 'dying ReLU' problem?",
+      opts: ["ReLU activations grow too large", "Neurons permanently output 0 and can never learn", "Gradients become too large", "The loss function diverges"],
+      ans: 1, exp: "If a neuron's pre-activation is always negative, ReLU always outputs 0, gradient = 0, and the neuron never updates. It's permanently 'dead.'" },
+    { q: "Which activation function squashes output to the range (0, 1)?",
+      opts: ["ReLU", "Tanh", "Sigmoid", "GELU"],
+      ans: 2, exp: "Sigmoid: 1/(1+e^-z) outputs between 0 and 1 exclusively. Used for binary classification outputs and LSTM gates." },
+    { q: "In a Linear(784, 256) layer, how many total learnable parameters are there?",
+      opts: ["784", "256", "200,960", "201,216"],
+      ans: 3, exp: "784 × 256 weights + 256 biases = 200,960 + 256 = 201,216. Always add bias terms to your count!" },
+    { q: "What is the 'vanishing gradient' problem?",
+      opts: ["Gradients become too large", "The loss function vanishes", "Gradients shrink to near-zero in early layers, preventing learning", "The learning rate drops to zero"],
+      ans: 2, exp: "Sigmoid/Tanh saturate, producing tiny derivatives. Multiplying many small numbers together through many layers = gradient ≈ 0 in early layers." },
+    { q: "Which initialization method is recommended when using ReLU activations?",
+      opts: ["Zero initialization", "Constant initialization", "Xavier (Glorot)", "He (Kaiming)"],
+      ans: 3, exp: "He initialization draws weights from N(0, √(2/fan_in)), designed specifically for ReLU networks. Xavier is better for Sigmoid/Tanh." },
+    { q: "What does the Softmax function do?",
+      opts: ["Clips outputs to range (0,1)", "Converts logits to a probability distribution summing to 1", "Normalizes inputs to zero mean", "Applies ReLU to each element"],
+      ans: 1, exp: "Softmax: e^zi / Σe^zj. Converts any vector of numbers into probabilities that sum to exactly 1. Used for multi-class output layers." },
+    { q: "What does 'fully connected' (dense) layer mean?",
+      opts: ["Every neuron has its own activation", "Every neuron connects to every neuron in the next layer", "All weights are initialized to 1", "The layer has no bias terms"],
+      ans: 1, exp: "In a fully connected layer, EVERY input neuron connects to EVERY output neuron. This creates a weight matrix of shape [out, in]." },
+    { q: "What is the ANN most suitable for?",
+      opts: ["Image recognition", "Structured/tabular data", "Long text sequences", "Video processing"],
+      ans: 1, exp: "ANNs (MLPs) work best on structured, tabular data where features don't have spatial or temporal relationships. For images use CNNs, for sequences use RNNs/LSTMs." },
+    { q: "What happens if you initialize all weights to the same value?",
+      opts: ["Training is faster", "All neurons learn the same thing and diversity never develops", "Gradients explode", "Bias terms dominate"],
+      ans: 1, exp: "This is the symmetry problem. All neurons compute identical outputs and receive identical gradients — they never diverge. Random initialization breaks this symmetry." },
+    { q: "Which activation function is used in GPT and BERT?",
+      opts: ["ReLU", "Sigmoid", "Tanh", "GELU"],
+      ans: 3, exp: "GELU (Gaussian Error Linear Unit) is the activation of choice in Transformers. It's a smooth, probabilistic version of ReLU: z · Φ(z)." },
+    { q: "Dropout(p=0.5) means:",
+      opts: ["50% of weights are set to zero permanently", "50% of neuron outputs are randomly set to 0 during training", "The learning rate is halved", "50% of training examples are dropped"],
+      ans: 1, exp: "Dropout randomly zeroes p=50% of neuron outputs at each training step, forcing redundancy and preventing co-adaptation of neurons — a powerful regularizer." },
+  ],
+
+  'm2': [
+    { q: "What does the loss function measure?",
+      opts: ["The number of parameters", "How wrong the model's predictions are", "The model's training speed", "The size of the gradients"],
+      ans: 1, exp: "Loss = error. It quantifies how far the prediction ŷ is from the true label y. Training = minimizing this number." },
+    { q: "What is the purpose of gradient descent?",
+      opts: ["To initialize weights randomly", "To iteratively update weights in the direction that reduces loss", "To shuffle training data", "To compute the forward pass"],
+      ans: 1, exp: "The gradient points uphill (increasing loss). We take steps in the OPPOSITE direction to go downhill toward minimum loss." },
+    { q: "What does optimizer.zero_grad() do and why is it essential?",
+      opts: ["Resets the model weights", "Clears accumulated gradients from the previous step", "Zeros the loss", "Resets the learning rate"],
+      ans: 1, exp: "PyTorch accumulates gradients by default. Without zero_grad(), gradients from previous batches add up, causing incorrect weight updates." },
+    { q: "What loss function is appropriate for multi-class classification?",
+      opts: ["MSE", "MAE", "CrossEntropyLoss", "HuberLoss"],
+      ans: 2, exp: "CrossEntropyLoss = Softmax + Negative Log Likelihood. It penalizes the model based on the probability it assigns to the correct class." },
+    { q: "What happens when the learning rate is too high?",
+      opts: ["Training is too slow", "Loss becomes NaN or oscillates wildly", "The model underfits", "Gradients vanish"],
+      ans: 1, exp: "Too high LR → weight updates overshoot the minimum → loss bounces or diverges to NaN. Always start conservative (1e-3 for Adam)." },
+    { q: "What is backpropagation?",
+      opts: ["Training the model backwards", "Computing gradients for all weights using the chain rule", "Reversing the weight updates", "Running the model on validation data"],
+      ans: 1, exp: "Backprop applies the chain rule of calculus to compute ∂L/∂w for every weight in the network, flowing the error gradient from output to input." },
+    { q: "What does model.eval() do?",
+      opts: ["Evaluates test accuracy", "Switches Dropout off and BatchNorm to use running statistics", "Computes the validation loss", "Loads the best weights"],
+      ans: 1, exp: "model.eval() disables Dropout (all neurons active) and makes BatchNorm use accumulated running stats instead of batch stats — correct behavior for inference." },
+    { q: "What is the key advantage of Adam over vanilla SGD?",
+      opts: ["Adam uses less memory", "Adam adapts the learning rate per parameter", "Adam requires no hyperparameters", "Adam computes exact second-order derivatives"],
+      ans: 1, exp: "Adam maintains moving averages of gradients (m) and squared gradients (v) per parameter, adapting each weight's effective learning rate individually." },
+    { q: "When should you use MSE loss vs CrossEntropy loss?",
+      opts: ["MSE for classification, CrossEntropy for regression", "MSE for regression (predicting numbers), CrossEntropy for classification", "Both are interchangeable", "MSE for binary, CrossEntropy for multi-class only"],
+      ans: 1, exp: "MSE measures the squared distance between predicted and true NUMBERS (regression). CrossEntropy measures the log-probability of the correct CLASS (classification)." },
+    { q: "What does 'gradient clipping' prevent?",
+      opts: ["Vanishing gradients", "Exploding gradients that make weights blow up to infinity", "Overfitting", "Learning rate decay"],
+      ans: 1, exp: "clip_grad_norm_(params, 1.0) caps gradient magnitude at 1.0. This prevents a single large gradient from catastrophically updating weights." },
+    { q: "What does the learning rate scheduler ReduceLROnPlateau do?",
+      opts: ["Increases LR if loss increases", "Reduces LR when the monitored metric stops improving", "Warms up LR at training start", "Randomizes LR each epoch"],
+      ans: 1, exp: "After 'patience' epochs without improvement, it reduces the LR by a factor. This lets you start with a high LR for fast progress and slow down to fine-tune." },
+    { q: "Train accuracy 98%, Val accuracy 62% — what is the diagnosis?",
+      opts: ["Underfitting", "Good generalization", "Overfitting", "Correct learning rate"],
+      ans: 2, exp: "The large gap between train and val accuracy is the definition of overfitting. The model memorized training examples instead of learning general patterns." },
+    { q: "Both train and val loss are high and barely decreasing. What is the diagnosis?",
+      opts: ["Overfitting", "Good training", "Underfitting — model too simple or insufficient training", "Exploding gradients"],
+      ans: 2, exp: "When BOTH losses are high, the model is underfitting. It hasn't captured the patterns in the data. Solution: more neurons, more layers, or more epochs." },
+    { q: "Why do we save model.state_dict() and not the whole model?",
+      opts: ["state_dict is smaller", "state_dict contains only the learned weights, making it portable and version-safe", "The whole model can't be saved", "state_dict includes the optimizer too"],
+      ans: 1, exp: "state_dict() is a dictionary of {layer_name: weight_tensor}. It's portable across devices and PyTorch versions, unlike pickling the whole model object." },
+    { q: "What does torch.no_grad() do during inference?",
+      opts: ["Speeds up training", "Disables gradient computation, saving memory and time during evaluation/prediction", "Resets all gradients to zero", "Disables dropout"],
+      ans: 1, exp: "During inference, we don't need gradients. no_grad() stops PyTorch from building the computation graph, reducing memory by ~50% and speeding up forward passes." },
+  ],
+
+  'm3': [
+    { q: "Why are CNNs better than ANNs for images?",
+      opts: ["CNNs are simpler to implement", "CNNs have translation invariance and use shared weights, far fewer parameters", "CNNs train faster in general", "CNNs don't need activation functions"],
+      ans: 1, exp: "A CNN filter detects patterns ANYWHERE in the image using the same weights, vastly reducing parameters. An ANN treats every pixel as independent." },
+    { q: "What is a convolutional filter (kernel)?",
+      opts: ["A noise removal tool", "A small matrix of learned weights that slides over the input to detect patterns", "A type of pooling", "The output feature map"],
+      ans: 1, exp: "A filter is a small learnable matrix (e.g., 3×3) of weights that slides over the image. Its dot product with each local patch creates a feature map." },
+    { q: "A 5×5 input with a 3×3 kernel, padding=0, stride=1. What is the output size?",
+      opts: ["5×5", "4×4", "3×3", "2×2"],
+      ans: 2, exp: "Formula: (5-3+0)/1+1 = 3. So 3×3. Without padding, each convolution slightly shrinks the spatial dimensions." },
+    { q: "What does padding=1 achieve for a 3×3 kernel?",
+      opts: ["It speeds up computation", "It preserves the input spatial size (same padding)", "It reduces the number of filters", "It doubles the output size"],
+      ans: 1, exp: "With padding=1, a 3×3 kernel on an N×N input produces an N×N output. This prevents aggressive shrinking in deep networks." },
+    { q: "What does Max Pooling do?",
+      opts: ["Averages all values in a patch", "Takes the maximum value from each local patch, reducing spatial size", "Applies an activation function", "Normalizes the feature maps"],
+      ans: 1, exp: "MaxPool(2,2) divides the feature map into 2×2 non-overlapping patches and keeps only the maximum value from each, halving spatial dimensions." },
+    { q: "What is translation invariance in CNNs?",
+      opts: ["The CNN translates text to numbers", "The same filter detects a pattern regardless of WHERE it appears in the image", "All filters learn the same pattern", "Weights are shared across batches"],
+      ans: 1, exp: "If a filter detects a cat's ear in the top-left, it will detect it in the bottom-right too — same filter, different location. This is translation invariance." },
+    { q: "In Conv2d(3, 32, kernel_size=3), what does 3→32 mean?",
+      opts: ["Input has 3 pixels, output has 32", "Input has 3 channels (RGB), output has 32 feature maps", "3 filters of size 32×32", "3 input batches, 32 output batches"],
+      ans: 1, exp: "The first argument is in_channels (3 = RGB), second is out_channels (32 = number of distinct filters to learn). Each filter produces one feature map." },
+    { q: "Why do we add BatchNorm2d after a Conv layer?",
+      opts: ["To reduce the number of filters", "To normalize feature map values, stabilizing training and acting as regularization", "To apply pooling", "To increase spatial resolution"],
+      ans: 1, exp: "BatchNorm2d normalizes each channel's activations across the batch to mean≈0, std≈1. This prevents activation explosions/collapses and speeds up training." },
+    { q: "What is the purpose of the Flatten() layer in a CNN?",
+      opts: ["To reduce image size", "To convert 3D feature maps [C,H,W] to a 1D vector for the fully-connected classifier", "To apply pooling globally", "To initialize weights"],
+      ans: 1, exp: "After all Conv+Pool layers, the output is a 3D tensor [channels, height, width]. Flatten converts it to [batch, channels×height×width] for Linear layers." },
+    { q: "What is AdaptiveAvgPool2d((4,4)) useful for?",
+      opts: ["It trains 4 versions of the model", "It produces a fixed 4×4 output regardless of input size, making the network size-agnostic", "It averages only 4 feature maps", "It applies a 4×4 kernel"],
+      ans: 1, exp: "AdaptiveAvgPool outputs a fixed size regardless of what comes in. This lets you use the same architecture for 32×32 inputs AND 224×224 inputs." },
+    { q: "What is transfer learning?",
+      opts: ["Transferring data between machines", "Using weights pretrained on a large dataset as a starting point for a new task", "Moving model files between directories", "Sharing weights between layers"],
+      ans: 1, exp: "Pretrained networks (e.g., ResNet trained on ImageNet) already learned edges, textures, shapes. Fine-tune only the last layers for your task. Saves enormous time and data." },
+    { q: "What does stride=2 in a Conv layer do?",
+      opts: ["Uses 2 filters instead of 1", "Skips every 2nd position, roughly halving the output spatial size", "Doubles the number of filters", "Applies the kernel twice"],
+      ans: 1, exp: "Stride controls how many positions the filter jumps each step. stride=2 skips every other position, producing ~half the spatial size — an alternative to pooling." },
+    { q: "Convolution parameters: Conv2d(32, 64, kernel=3×3). How many parameters?",
+      opts: ["3×3×64 = 576", "(3×3×32+1)×64 = 18,496", "32×64 = 2,048", "3×3 = 9"],
+      ans: 1, exp: "(kernel_h × kernel_w × in_channels + 1) × out_channels = (9×32+1)×64 = 289×64 = 18,496. The '+1' is for the bias per filter." },
+    { q: "What type of data augmentation would you NOT apply to a dataset of faces?",
+      opts: ["Random horizontal flip", "Random brightness adjustment", "Vertical flip (upside-down faces)", "Random crop"],
+      ans: 2, exp: "Faces upside-down don't appear in real-world data. Augmentation should reflect realistic variations. Vertical flipping of faces creates unrealistic examples that confuse the model." },
+    { q: "The model achieves 99% train accuracy but 55% val accuracy with face recognition. Best first fix?",
+      opts: ["Add more CNN layers", "Collect or synthesize more diverse training data / strong augmentation", "Increase learning rate", "Use smaller kernel sizes"],
+      ans: 1, exp: "Extreme overfitting on face recognition usually means too little data variety. Data augmentation (flip, rotate, brightness) and more diverse training examples are the most impactful fixes." },
+  ],
+
+  'm4': [
+    { q: "Why can't a standard ANN handle sequential data like text effectively?",
+      opts: ["ANNs are too slow", "ANNs treat inputs as independent with no concept of order or context", "ANNs can't handle numbers", "ANNs require too much memory"],
+      ans: 1, exp: "An ANN sees 'I love Paris' as 3 independent inputs with no relationship. It can't know that 'love' follows 'I' or that word order changes meaning completely." },
+    { q: "What is the 'hidden state' in an RNN?",
+      opts: ["Weights that are not trained", "A memory vector that is updated at each time step and carries context forward", "Neurons that are dropped out", "The input at the previous time step"],
+      ans: 1, exp: "The hidden state h_t is the RNN's 'working memory'. It encodes everything the network has seen so far in the sequence and is passed to the next time step." },
+    { q: "Why does a vanilla RNN struggle with long sequences?",
+      opts: ["It runs out of memory", "The vanishing gradient problem causes it to 'forget' information from many steps ago", "It can only process fixed-length input", "It requires sorted input"],
+      ans: 1, exp: "During backpropagation through time, gradients are multiplied through many tanh functions. Each multiplication can shrink them, so very early steps receive near-zero gradient." },
+    { q: "What is the 'cell state' in an LSTM?",
+      opts: ["The final output", "A separate long-term memory highway that can carry information unchanged across many steps", "The hidden state of the previous layer", "The forget gate output"],
+      ans: 1, exp: "The cell state C_t is like a conveyor belt running through the entire sequence. Gates add or remove information from it, and gradients flow through it with minimal decay." },
+    { q: "What does the LSTM forget gate decide?",
+      opts: ["Which output to produce", "What proportion of the previous cell state to discard", "How much of the current input to use", "Whether to use the hidden state or cell state"],
+      ans: 1, exp: "Forget gate f_t = σ(W_f·[h_{t-1}, x_t]). When f_t ≈ 0, the cell state is wiped. When ≈1, it's preserved. The gate LEARNS which memories to keep." },
+    { q: "How many gates does a GRU have compared to an LSTM?",
+      opts: ["Same — both have 4 gates", "GRU has 2, LSTM has 3 (not counting tanh)", "GRU has 3, LSTM has 2", "Both have 2 gates"],
+      ans: 1, exp: "GRU has 2 gates: Reset and Update. LSTM has 3: Forget, Input, and Output. GRU also merges the cell state and hidden state, making it simpler overall." },
+    { q: "What does bidirectional=True do in nn.LSTM?",
+      opts: ["Runs the LSTM twice on the same input", "Reads the sequence forwards AND backwards, providing full context at every position", "Reverses the input sequence", "Makes the LSTM go from output to input"],
+      ans: 1, exp: "A bidirectional LSTM runs one LSTM left-to-right and another right-to-left, then concatenates their hidden states. Every position gets context from BOTH directions." },
+    { q: "When unpacking LSTM output in PyTorch: 'output, (h_n, c_n) = lstm(x)', what is h_n?",
+      opts: ["The output at every time step", "The final hidden state at the last time step for each layer", "The cell state at every time step", "The attention weights"],
+      ans: 1, exp: "h_n contains the FINAL hidden state of shape [num_layers × directions, batch, hidden_size]. For bidirectional LSTM: h_n[-2] = forward final state, h_n[-1] = backward final state." },
+    { q: "Which architecture should you generally try first for sequence classification?",
+      opts: ["Vanilla RNN for simplicity", "LSTM for maximum performance", "GRU as a good balance of performance and efficiency", "Always Transformer"],
+      ans: 2, exp: "GRU is the pragmatic starting point: simpler than LSTM, fewer parameters, trains faster, and performs similarly. If you need more power, upgrade to LSTM." },
+    { q: "What is the main practical advantage of GRU over LSTM?",
+      opts: ["GRU handles longer sequences", "GRU has fewer parameters and trains faster while achieving similar performance", "GRU has better memory capacity", "GRU doesn't need gradient clipping"],
+      ans: 1, exp: "GRU has ~3/4 the parameters of LSTM (2 gates vs 3, no separate cell state). For the same hidden size, GRU trains faster and often achieves comparable accuracy." },
+    { q: "What error do you get if you forget to unpack LSTM output as (output, (h, c))?",
+      opts: ["NaN loss", "Dimension mismatch / AttributeError because you pass a tuple to the next layer", "Silent wrong results only", "Training just slows down"],
+      ans: 1, exp: "LSTM returns a tuple (output, (h_n, c_n)). If you pass this tuple directly to a Linear layer, you'll get a type error or dimension mismatch immediately." },
+    { q: "A sequence model is forgetting context from 100+ steps ago. Best fix?",
+      opts: ["Increase learning rate", "Switch from vanilla RNN to LSTM or GRU", "Reduce hidden size", "Remove dropout"],
+      ans: 1, exp: "Vanilla RNNs struggle beyond ~20 steps due to vanishing gradients. LSTM's cell state highway and GRU's update gate both preserve long-range information much better." },
+    { q: "What does nn.Embedding do in sequence models?",
+      opts: ["Embeds the model in GPU memory", "Converts integer word indices to dense float vectors that can be learned", "Compresses the hidden state", "Applies positional encoding"],
+      ans: 1, exp: "nn.Embedding creates a lookup table mapping each vocabulary index to a dense vector. These vectors are learned — semantically similar words will have similar embeddings." },
+    { q: "What is 'teacher forcing' in RNN training?",
+      opts: ["Using a pretrained model as teacher", "Feeding the TRUE previous token as decoder input instead of the predicted one, stabilizing training", "Forcing the model to use more layers", "A type of data augmentation"],
+      ans: 1, exp: "Without teacher forcing, errors compound as the decoder uses its own (potentially wrong) predictions. Teacher forcing feeds true tokens, making training much more stable." },
+    { q: "What is the shape of an RNN input in PyTorch with batch_first=True?",
+      opts: ["[seq_len, batch, features]", "[batch, seq_len, features]", "[features, batch, seq_len]", "[batch, features]"],
+      ans: 1, exp: "With batch_first=True: [batch_size, seq_len, input_size]. Without batch_first (default): [seq_len, batch_size, input_size]. Always set batch_first=True for clarity." },
+  ],
+
+  'm5': [
+    { q: "What problem does the Encoder-Decoder architecture solve?",
+      opts: ["Training instability", "Variable-length input to variable-length output transformation (e.g., translation)", "Image classification", "Regression tasks"],
+      ans: 1, exp: "Seq2Seq handles input and output sequences of DIFFERENT lengths. An encoder reads the full input into a context vector; a decoder generates the output step by step." },
+    { q: "What is the 'bottleneck problem' in basic Seq2Seq?",
+      opts: ["The encoder is too slow", "All input information must be compressed into one fixed-size vector, losing detail for long inputs", "The decoder produces too many tokens", "Attention scores sum to more than 1"],
+      ans: 1, exp: "Without attention, the entire input sequence is crammed into one context vector of fixed size. For long sequences, early information gets overwritten and lost." },
+    { q: "What does the attention mechanism fundamentally enable?",
+      opts: ["Faster inference", "The decoder to selectively focus on DIFFERENT parts of the input at each output step", "Larger batch sizes", "Better weight initialization"],
+      ans: 1, exp: "Attention computes a relevance score between the current decoder state and EVERY encoder state, then creates a context vector as a weighted sum. Different output positions attend to different input positions." },
+    { q: "In the Q, K, V framework, what does the Query (Q) represent?",
+      opts: ["The key values from the encoder", "The current decoder state — 'what am I looking for?'", "The output vocabulary", "The attention weights"],
+      ans: 1, exp: "Q = Query = what the decoder is currently trying to produce. K = Keys = what the encoder states 'contain'. The dot product Q·Kᵀ measures relevance of each encoder state to the current query." },
+    { q: "Why do we divide by √d_k in scaled dot-product attention?",
+      opts: ["To normalize the batch", "To prevent dot products from growing too large and pushing Softmax into saturation (near-zero gradients)", "To match the learning rate scale", "To reduce parameter count"],
+      ans: 1, exp: "With large d_k, dot products can be very large. Softmax of large values has gradients near zero. Scaling by √d_k keeps the magnitudes reasonable and training stable." },
+    { q: "What does the Softmax over attention scores produce?",
+      opts: ["The context vector directly", "Attention weights (probabilities summing to 1) showing how much to attend to each encoder position", "The output token probabilities", "The hidden state update"],
+      ans: 1, exp: "Softmax converts raw scores to weights that sum to 1. High attention weight = strongly focus on this encoder position. The context vector is then the weighted sum of encoder values." },
+    { q: "The Transformer architecture (2017) replaced RNNs with what?",
+      opts: ["CNNs for sequence modeling", "Pure attention mechanisms (self-attention), enabling full parallelization", "Deeper LSTM stacks", "Bidirectional GRUs"],
+      ans: 1, exp: "'Attention Is All You Need' (Vaswani et al. 2017) removed recurrence entirely. Self-attention lets every position attend to every other position simultaneously, enabling full GPU parallelization." },
+    { q: "What is 'teacher forcing' during Seq2Seq training?",
+      opts: ["Using a pretrained encoder", "Feeding the true target token as the next decoder input instead of the decoder's prediction", "Applying dropout to the encoder", "Using the context vector as the initial hidden state"],
+      ans: 1, exp: "Without teacher forcing, early prediction errors compound (error cascades). Teacher forcing feeds the ground-truth previous token, stabilizing training — though it creates exposure bias." },
+    { q: "What is 'exposure bias' in Seq2Seq training?",
+      opts: ["The encoder being exposed to test data", "The mismatch between using true tokens during training but predicted tokens during inference", "The bias term in the attention layer", "Overfitting to the training vocabulary"],
+      ans: 1, exp: "The model trains with true tokens but generates with its own (imperfect) predictions at test time. This distribution mismatch can cause error cascades. Scheduled sampling partially fixes this." },
+    { q: "What does beam search do during text generation?",
+      opts: ["Randomly samples from the output distribution", "Keeps the top-k most probable sequences at each step instead of greedily picking one", "Applies attention during decoding", "Normalizes the logits"],
+      ans: 1, exp: "Greedy decoding always picks the single best token. Beam search maintains k candidate sequences simultaneously, finding higher-probability complete sequences at the cost of more computation." },
+    { q: "In a Seq2Seq model, what is the context vector?",
+      opts: ["The final output token", "A dense vector summarizing the encoder's representation of the input (without attention: final hidden state)", "The decoder's initial weights", "The embedding of the start token"],
+      ans: 1, exp: "Without attention: context = encoder's final hidden state (a fixed-size summary of the whole input). With attention: context = weighted sum of ALL encoder hidden states, different at each decoder step." },
+    { q: "What input does the decoder receive at each generation step?",
+      opts: ["Only the context vector", "The context vector + the previously generated token + its own hidden state", "Only the previous token", "The full encoder output sequence"],
+      ans: 1, exp: "The decoder uses: (1) its previous hidden state (memory), (2) the attention-weighted context from the encoder, and (3) the embedding of the previously generated token." },
+    { q: "BERT uses which type of attention?",
+      opts: ["Causal (one-directional) self-attention", "Bidirectional self-attention — every token attends to every other token", "Only cross-attention to a decoder", "Encoder-decoder attention only"],
+      ans: 1, exp: "BERT uses bidirectional Transformer encoder with full self-attention — every token can attend to every other token in both directions. GPT uses causal (left-to-right) attention." },
+    { q: "What problem does the repetition penalty in text generation solve?",
+      opts: ["The model generating &lt;EOS&gt; too early", "The decoder getting stuck repeating the same tokens in a loop", "Attention weights not summing to 1", "Exposure bias"],
+      ans: 1, exp: "Without repetition penalty, language models often loop: 'the the the the...' or 'I love love love...'. Penalizing recently generated tokens discourages self-repetition." },
+    { q: "Which modern architecture made Seq2Seq RNNs largely obsolete for NLP?",
+      opts: ["ResNet", "The Transformer (self-attention architecture, 'Attention Is All You Need' 2017)", "BERT specifically", "Bidirectional LSTM"],
+      ans: 1, exp: "The Transformer uses only attention (no recurrence), enabling full parallelization. This made training 10-100× faster on GPUs/TPUs, allowing models at the scale of GPT and BERT." },
+  ],
+};
+
+function buildQuiz(containerId, quizKey) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const questions = ALL_QUIZZES[quizKey];
+  if (!questions) return;
+  container.innerHTML = '';
+  const title = document.createElement('div');
+  title.className = 'quiz-title';
+  title.textContent = '// ' + questions.length + ' questions — click an option to answer';
+  container.appendChild(title);
+
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.dataset.answered = 'false';
+    card.innerHTML = `
+      <div class="q-num">Q ${qi+1} / ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="opts-${containerId}-${qi}">
+        ${q.opts.map((o, oi) => `
+          <div class="opt" data-qi="${qi}" data-oi="${oi}" onclick="answerQ('${containerId}','${quizKey}',${qi},${oi})">
+            <span class="opt-letter">${String.fromCharCode(65+oi)}</span>
+            <span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="q-explain" id="exp-${containerId}-${qi}">${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  const scoreDiv = document.createElement('div');
+  scoreDiv.className = 'quiz-score-wrap';
+  scoreDiv.id = 'score-' + containerId;
+  scoreDiv.innerHTML = `
+    <div class="score-num" id="scorenum-${containerId}">0/${questions.length}</div>
+    <div class="score-label">CORRECT ANSWERS</div>
+    <div class="score-msg" id="scoremsg-${containerId}"></div>
+    <button class="quiz-reset" onclick="resetQuiz('${containerId}','${quizKey}')">↺ Retake Quiz</button>
+  `;
+  container.appendChild(scoreDiv);
+
+  // Store state
+  container._answers = new Array(questions.length).fill(-1);
+}
+
+function answerQ(containerId, quizKey, qi, oi) {
+  const container = document.getElementById(containerId);
+  const q = ALL_QUIZZES[quizKey][qi];
+  const card = container.querySelectorAll('.quiz-q')[qi];
+  if (card.dataset.answered === 'true') return;
+  card.dataset.answered = 'true';
+
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === oi && oi !== q.ans) o.classList.add('wrong');
+  });
+  card.querySelector('.q-explain').classList.add('show');
+  container._answers[qi] = oi;
+
+  // Check if all answered
+  const allDone = container._answers.every(a => a !== -1);
+  if (allDone) showScore(containerId, quizKey);
+}
+
+function showScore(containerId, quizKey) {
+  const container = document.getElementById(containerId);
+  const questions = ALL_QUIZZES[quizKey];
+  let correct = 0;
+  container._answers.forEach((ans, i) => { if (ans === questions[i].ans) correct++; });
+  const pct = Math.round((correct / questions.length) * 100);
+  const scoreDiv = document.getElementById('score-' + containerId);
+  document.getElementById('scorenum-' + containerId).textContent = correct + '/' + questions.length;
+  const msgs = [
+    [0,  40,  "Keep going! Review the sections above and try again. Every master started as a beginner. 💪"],
+    [40, 70,  "Good effort! You're getting it. Re-read the sections you struggled with. 📚"],
+    [70, 87,  "Strong work! You have solid understanding. A final review will get you to expert level. 🎯"],
+    [87, 101, "Excellent! You've mastered this module. Ready for the next one! 🚀"]
+  ];
+  const msg = msgs.find(([lo, hi]) => pct >= lo && pct < hi);
+  document.getElementById('scoremsg-' + containerId).textContent = msg ? msg[2] : '';
+  scoreDiv.classList.add('show');
+  scoreDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz(containerId, quizKey) {
+  buildQuiz(containerId, quizKey);
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  buildQuiz('quiz-m1', 'm1');
+  buildQuiz('quiz-m2', 'm2');
+  buildQuiz('quiz-m3', 'm3');
+  buildQuiz('quiz-m4', 'm4');
+  buildQuiz('quiz-m5', 'm5');
+  gotoModule(1);
+});
+</script>
+</body>
+</html>
